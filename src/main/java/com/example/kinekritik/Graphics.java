@@ -112,8 +112,7 @@ public class Graphics extends Application {
                     VoteForAnimatedFilm.setVisible(true);
                     ShowUsers.setVisible(true);
                     Result.setVisible(true);
-
-
+                    
                     output.appendText("\n________LIST OF COMEDIES________ \n");
                     output.appendText(vote.print_Comedies());
                     output.appendText("\n________LIST OF ACTIONS________ \n");

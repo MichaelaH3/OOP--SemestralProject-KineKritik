@@ -19,9 +19,9 @@ public class Graphics extends Application {
         stage.show();
     }*/
 
-
    // private Button create_users = new Button("Create");
     //private Button create_film_lovers = new Button("Create");
+
     private Button VoteForComedy = new Button("VoteForComedy");
     private Button StartVoting = new Button("StartVoting");
 
@@ -39,6 +39,8 @@ public class Graphics extends Application {
     private TextField average_users = new TextField();
     private Label film_lover_label = new Label("Film lovers");
     private TextField film_lovers = new TextField();
+    private Label film_critic_label = new Label("Film critics");
+    private TextField film_critics = new TextField();
 
 
     private TextArea output = new TextArea();
@@ -65,14 +67,14 @@ public class Graphics extends Application {
         KineKritik vote = new KineKritik();
 
 
-
-
-
         pane.getChildren().add(average_users_label);
         pane.getChildren().add(average_users);
 
         pane.getChildren().add(film_lover_label);
         pane.getChildren().add(film_lovers);
+
+        pane.getChildren().add(film_critic_label);
+        pane.getChildren().add(film_critics);
 
         //pane.getChildren().add(create_users);
 
@@ -90,6 +92,8 @@ public class Graphics extends Application {
         pane.getChildren().add(resultOutput);
 
 
+
+
         mainWindow.setScene(new Scene(scroll, 500, 500));
         mainWindow.show();
 
@@ -103,7 +107,7 @@ public class Graphics extends Application {
         StartVoting.setOnAction(e -> {
                     output.clear();
                     vote.create_lists();
-                    vote.create_users(Integer.parseInt(average_users.getText()), Integer.parseInt(film_lovers.getText()), new AverageUserSetup());
+                    vote.create_users(Integer.parseInt(average_users.getText()), Integer.parseInt(film_lovers.getText()), Integer.parseInt(film_critics.getText()),new AverageUserSetup());
                     output.appendText("_______Choose the category to vote in________ \n\n");
 
 
@@ -122,11 +126,14 @@ public class Graphics extends Application {
                 }
         );
 
+
+
+
         ShowUsers.setOnAction(e -> {
 
                     output.clear();
                     output.appendText("_______List of Voters:________ \n\n");
-                    output.appendText(vote.print_Voters(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText())));
+                    output.appendText(vote.print_Voters(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
                 }
         );
 
@@ -136,7 +143,7 @@ public class Graphics extends Application {
 
                    resultOutput.appendText("___________________________After voting in category: Comedy_____________________________\n");
 
-                   resultOutput.appendText(vote.vypisujem_hlas_comedies(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText())));
+                   resultOutput.appendText(vote.print_after_voting_comedies(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
         }
         );
@@ -145,7 +152,7 @@ public class Graphics extends Application {
 
                     resultOutput.appendText("______________________________After voting in category: Action__________________________\n");
 
-                    resultOutput.appendText(vote.vypisujem_hlas_actions(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText())));
+                    resultOutput.appendText(vote.print_after_voting_actions(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
                 }
         );
@@ -154,7 +161,7 @@ public class Graphics extends Application {
 
                     resultOutput.appendText("___________________________After voting in category: Animated_____________________________\n");
 
-                    resultOutput.appendText(vote.vypisujem_hlas_animated(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText())));
+                    resultOutput.appendText(vote.print_after_voting_animated(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
                 }
         );
@@ -162,50 +169,9 @@ public class Graphics extends Application {
         Result.setOnAction(e -> {
                 output.clear();
                 output.appendText("____________________Results___________________\n\n");
-                output.appendText(vote.vysledky());
+                output.appendText(vote.results());
                 }
         );
-
-        /*create_users.setOnAction(e -> {
-                    vote.create_users(Integer.parseInt(average_users.getText()), Integer.parseInt(film_lovers.getText()), new AverageUserSetup());
-                    output.appendText("Voting\n");
-                    output.appendText(vote.vypisujem_hlas(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText())));
-                    output.appendText("_________________________________________________________\n");
-                }
-        );*/
-
-/*
-        show_comedies.setOnAction(e -> {
-            // Získání instance třídy Comedy
-            Comedy comedyCategory = new Comedy();
-
-            // Získání seznamu komedií
-            List<Film> comedyMovies = comedyCategory.getMovies();
-
-            // Vytvoření textového řetězce pro výstup
-            StringBuilder outputText = new StringBuilder("Seznam komedií:\n");
-            for (Film movie : comedyMovies) {
-                outputText.append(movie.getTitle()).append("\n"); // Přidání názvu každé komedie do výstupu
-            }
-
-            // Vypsání výstupu do textové oblasti nebo jiného vhodného prvku
-            output.setText(outputText.toString());
-        });
-        */
-/*
-// Procházení seznamu filmů komedie a hledání vybraného filmu
-        for (Film movie : comedyMovies) {
-            if (movie.getTitle().equals(selectedTitle)) {
-                // Zvýšení počtu hlasů pro vybraný film
-                movie.incrementVotes(); // Nebo můžete použít metodu pro nastavení počtu hlasů
-                break; // Když najdete film, nemusíte dále procházet seznam
-            }
-        }*/
-
-
-        /*public static void main(String[] args) {
-            launch();
-        }*/
     }
 
 }

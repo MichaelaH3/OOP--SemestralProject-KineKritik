@@ -7,17 +7,23 @@ import java.util.Random;
 public abstract class FilmCritic extends AverageUser{
     private int credibility;
     private int individual_rate;
-    private String type;
+    protected String type;
     private FilmRatingStrategy ratingStrategy;
+
 
     public FilmCritic() {
         Random random = new Random();
         this.credibility = random.nextInt(10);
     }
+    public FilmCritic(SpecialVote specialVote, FilmRatingStrategy ratingStrategy) {
+        this.special_vote = specialVote;
+        this.ratingStrategy = ratingStrategy;
+    }
 
     // Constructor with rating strategy
     public FilmCritic(FilmRatingStrategy ratingStrategy) {
         this.ratingStrategy = ratingStrategy;
+
     }
 
     // Constructor with type
@@ -30,6 +36,8 @@ public abstract class FilmCritic extends AverageUser{
         this(type);
         this.ratingStrategy = ratingStrategy;
     }
+
+    public int get_strength_of_vote(){return super.strength_of_vote*5;}
 
 
     public void setRatingStrategy(FilmRatingStrategy ratingStrategy) {
@@ -63,14 +71,16 @@ public abstract class FilmCritic extends AverageUser{
 
 
 
-    public void vote(Film films){films.increment_votes(super.strength_of_vote * 5);
-    }
+   /* public void vote(Film films){films.increment_votes(super.strength_of_vote * 5);
+    }*/
 
     public void rateFilm(Film film) {
         if (ratingStrategy != null) {
             ratingStrategy.rate_film(film, this);
         }
     }
+
+
 
 
 

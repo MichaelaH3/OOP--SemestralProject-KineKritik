@@ -79,7 +79,8 @@ public class KineKritik {
 
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
             int index_of_voting = random.nextInt(5);
-            average_user[i].vote(comedies[index_of_voting]);
+            //average_user[i].vote(comedies[index_of_voting]);
+            average_user[i].vote_with_tickets(comedies[index_of_voting]);
             if(average_user[i] instanceof FilmCritic) {
                 int individual_rate = random.nextInt(5);
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
@@ -102,13 +103,25 @@ public class KineKritik {
 
     public String print_after_voting_actions(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
-
+        int index_of_voting = random.nextInt(5);
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
-            average_user[i].vote(actions[random.nextInt(5)]);
+           //average_user[i].vote(actions[random.nextInt(5)]);
+            average_user[i].vote_with_tickets(actions[random.nextInt(5)]);
+            if(average_user[i] instanceof FilmCritic) {
+                int individual_rate = random.nextInt(5);
+                ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
+                ((FilmCritic) average_user[i]).rateFilm(actions[index_of_voting]);
+            }
         }
 
         for (int i = 0; i < 5; i++) {
             output += actions[i].get_title() + ' ' + actions[i].get_number_of_votes() + "\n";
+            if(actions[i].isRated()){
+                output += "\tOverall rating for this action: \n";
+                output += "\tGraphics rating = " + String.format("%.2f",actions[i].get_graphics_rating()) + "\n";
+                output += "\tSound rating = " + String.format("%.2f",actions[i].get_sound_rating()) + "\n";
+                output += "\tActing rating = " + String.format("%.2f",actions[i].get_acting_rating()) + "\n";
+            }
         }
 
         return output;
@@ -116,13 +129,25 @@ public class KineKritik {
 
     public String print_after_voting_animated(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
-
+        int index_of_voting = random.nextInt(5);
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
-            average_user[i].vote(animatedFilms[random.nextInt(5)]);
+            //average_user[i].vote(animatedFilms[random.nextInt(5)]);
+            average_user[i].vote_with_tickets(animatedFilms[random.nextInt(5)]);
+            if(average_user[i] instanceof FilmCritic) {
+                int individual_rate = random.nextInt(5);
+                ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
+                ((FilmCritic) average_user[i]).rateFilm(animatedFilms[index_of_voting]);
+            }
         }
 
         for (int i = 0; i < 5; i++) {
             output += animatedFilms[i].get_title() + ' ' + animatedFilms[i].get_number_of_votes() + "\n";
+            if(animatedFilms[i].isRated()){
+                output += "\tOverall rating for this animated film: \n";
+                output += "\tGraphics rating = " + String.format("%.2f",animatedFilms[i].get_graphics_rating()) + "\n";
+                output += "\tSound rating = " + String.format("%.2f",animatedFilms[i].get_sound_rating()) + "\n";
+                output += "\tActing rating = " + String.format("%.2f",animatedFilms[i].get_acting_rating()) + "\n";
+            }
         }
 
         return output;
@@ -168,7 +193,7 @@ public class KineKritik {
         return output;
     }
 
-    public String print_Voters(int n_average_users, int n_film_lovers, int n_film_critics) {
+    /*public String print_Voters(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
         for (int i = 0; i < n_average_users + n_film_lovers + n_film_critics; i++) {
             int ID = average_user[i].get_ID();
@@ -179,6 +204,21 @@ public class KineKritik {
             } else if (ID > 10000 && ID <= 13000) {
                 FilmCritic critic = (FilmCritic) average_user[i];
                 output += "User - Film Critic (" + critic.get_type() + "):  " + ID + "\n";
+            }
+        }
+        return output;
+    }*/
+    public String print_Voters(int n_average_users, int n_film_lovers, int n_film_critics) {
+        String output = "";
+        for (int i = 0; i < n_average_users + n_film_lovers + n_film_critics; i++) {
+            int ID = average_user[i].get_ID();
+            if (ID >= 0 && ID <= 8000) {
+                output += "User - Average:   " + ID + " - "+average_user[i].show_special_vote()+ "\n";
+            } else if (ID > 8000 && ID <= 10000) {
+                output += "User - Film Lover:   " + ID + " - "+average_user[i].show_special_vote()+"\n";
+            } else if (ID > 10000 && ID <= 13000) {
+                FilmCritic critic = (FilmCritic) average_user[i];
+                output += "User - Film Critic (" + critic.get_type() + "):  " + ID +" - "+ average_user[i].show_special_vote()+"\n";
             }
         }
         return output;

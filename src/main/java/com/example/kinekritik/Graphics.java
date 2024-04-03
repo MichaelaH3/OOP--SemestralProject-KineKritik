@@ -104,7 +104,7 @@ public class Graphics extends Application {
         Result.setVisible(false);
 
 
-        StartVoting.setOnAction(e -> {
+        /*StartVoting.setOnAction(e -> {
                     output.clear();
                     vote.create_lists();
                     vote.create_users(Integer.parseInt(average_users.getText()), Integer.parseInt(film_lovers.getText()), Integer.parseInt(film_critics.getText()),new AverageUserSetup());
@@ -117,6 +117,28 @@ public class Graphics extends Application {
                     ShowUsers.setVisible(true);
                     Result.setVisible(true);
                     
+                    output.appendText("\n________LIST OF COMEDIES________ \n");
+                    output.appendText(vote.print_Comedies());
+                    output.appendText("\n________LIST OF ACTIONS________ \n");
+                    output.appendText(vote.print_Actions());
+                    output.appendText("\n________LIST OF ANIMATED FILMS________ \n");
+                    output.appendText(vote.print_AnimatedFilms());
+                }
+        );*/
+
+        StartVoting.setOnAction(e -> {
+                    output.clear();
+                    vote.create_lists();
+                    vote.create_users(Integer.parseInt(average_users.getText()), Integer.parseInt(film_lovers.getText()), Integer.parseInt(film_critics.getText()),new SpecialVoteSetup());
+                    output.appendText("_______Choose the category to vote in________ \n\n");
+
+
+                    VoteForComedy.setVisible(true);
+                    VoteForAction.setVisible(true);
+                    VoteForAnimatedFilm.setVisible(true);
+                    ShowUsers.setVisible(true);
+                    Result.setVisible(true);
+
                     output.appendText("\n________LIST OF COMEDIES________ \n");
                     output.appendText(vote.print_Comedies());
                     output.appendText("\n________LIST OF ACTIONS________ \n");

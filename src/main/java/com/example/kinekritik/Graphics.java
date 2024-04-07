@@ -56,10 +56,6 @@ public class Graphics extends Application {
 
         //VBox vbox = new VBox();
         FlowPane pane = new FlowPane();
-        /*vbox.getChildren().addAll(pane, output, resultOutput);
-        VBox.setVgrow(output, Priority.ALWAYS);
-        VBox.setVgrow(resultOutput, Priority.ALWAYS);
-        */
 
         scroll.setContent(pane);
 

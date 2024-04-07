@@ -20,13 +20,11 @@ public abstract class FilmCritic extends AverageUser{
         this.ratingStrategy = ratingStrategy;
     }
 
-    // Constructor with rating strategy
     public FilmCritic(FilmRatingStrategy ratingStrategy) {
         this.ratingStrategy = ratingStrategy;
 
     }
 
-    // Constructor with type
     public FilmCritic(String type) {
         this();
         this.type = type;

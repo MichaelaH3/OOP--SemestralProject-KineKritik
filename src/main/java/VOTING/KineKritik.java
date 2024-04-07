@@ -35,23 +35,23 @@ public class KineKritik {
             animatedFilms[i] = new AnimatedFilm();
         }
 
-        comedies[0].add_title("Happy0");
-        comedies[1].add_title("Happy1");
-        comedies[2].add_title("Happy2");
-        comedies[3].add_title("Happy3");
-        comedies[4].add_title("Happy4");
+        comedies[0].add_title("The Hangover");
+        comedies[1].add_title("Superbad");
+        comedies[2].add_title("Bridesmaids");
+        comedies[3].add_title("Anchorman");
+        comedies[4].add_title("Dumb and Dumber");
 
-        actions[0].add_title("Action0");
-        actions[1].add_title("Action1");
-        actions[2].add_title("Action2");
-        actions[3].add_title("Action3");
-        actions[4].add_title("Action4");
+        actions[0].add_title("Die Hard");
+        actions[1].add_title("Mad Max: Fury Road");
+        actions[2].add_title("The Dark Knight");
+        actions[3].add_title("John Wick");
+        actions[4].add_title("Terminator");
 
-        animatedFilms[0].add_title("Animated0");
-        animatedFilms[1].add_title("Animated1");
-        animatedFilms[2].add_title("Animated2");
-        animatedFilms[3].add_title("Animated3");
-        animatedFilms[4].add_title("Animated4");
+        animatedFilms[0].add_title("Toy Story");
+        animatedFilms[1].add_title("Finding Nemo");
+        animatedFilms[2].add_title("The Lion King");
+        animatedFilms[3].add_title("Shrek");
+        animatedFilms[4].add_title("Frozen");
 
     }
 
@@ -103,8 +103,9 @@ public class KineKritik {
 
     public String print_after_voting_actions(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
-        int index_of_voting = random.nextInt(5);
+
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
+            int index_of_voting = random.nextInt(5);
            //average_user[i].vote(actions[random.nextInt(5)]);
             average_user[i].vote_with_tickets(actions[random.nextInt(5)]);
             if(average_user[i] instanceof FilmCritic) {
@@ -115,7 +116,7 @@ public class KineKritik {
         }
 
         for (int i = 0; i < 5; i++) {
-            output += actions[i].get_title() + ' ' + actions[i].get_number_of_votes() + "\n";
+            output += "Number of votes for " + actions[i].get_title() + " = " + actions[i].get_number_of_votes() + "\n";
             if(actions[i].isRated()){
                 output += "\tOverall rating for this action: \n";
                 output += "\tGraphics rating = " + String.format("%.2f",actions[i].get_graphics_rating()) + "\n";
@@ -129,8 +130,8 @@ public class KineKritik {
 
     public String print_after_voting_animated(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
-        int index_of_voting = random.nextInt(5);
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
+            int index_of_voting = random.nextInt(5);
             //average_user[i].vote(animatedFilms[random.nextInt(5)]);
             average_user[i].vote_with_tickets(animatedFilms[random.nextInt(5)]);
             if(average_user[i] instanceof FilmCritic) {
@@ -141,7 +142,7 @@ public class KineKritik {
         }
 
         for (int i = 0; i < 5; i++) {
-            output += animatedFilms[i].get_title() + ' ' + animatedFilms[i].get_number_of_votes() + "\n";
+            output += "Number of votes for " + animatedFilms[i].get_title() + " = " + animatedFilms[i].get_number_of_votes() + "\n";
             if(animatedFilms[i].isRated()){
                 output += "\tOverall rating for this animated film: \n";
                 output += "\tGraphics rating = " + String.format("%.2f",animatedFilms[i].get_graphics_rating()) + "\n";
@@ -250,9 +251,3 @@ public class KineKritik {
 
 }
 
-
-
-//aspon 1 hierarchia dedenia, polymorfizmus (super) - prekonavanie metody, agregácia - 1 atribút niektorej z tried bude znova trieda a bude ovplyvnovat niektorú z metód, ktorú tam mám
-// používateľské rozhranie má byť oddelené od logiky
-// moze byt model view controller
-//nejaký zárodok dokumentácie - zadanie + popísanie kde sú splnené podmienky napr. moja hierarchia je... agregácia je v... + oproti prezentácci som dorobila ešte...

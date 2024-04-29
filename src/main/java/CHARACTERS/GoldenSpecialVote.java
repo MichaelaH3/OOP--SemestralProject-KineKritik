@@ -1,7 +1,6 @@
 package CHARACTERS;
 
 import CATEGORY.Film;
-import com.example.kinekritik.Graphics;
 
 public class GoldenSpecialVote extends SpecialVote{
     protected String type = "GOLDEN VOTE";

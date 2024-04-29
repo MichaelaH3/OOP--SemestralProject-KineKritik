@@ -7,4 +7,6 @@ module com.example.kinekritik {
 
     opens com.example.kinekritik to javafx.fxml;
     exports com.example.kinekritik;
+
+    exports MVC_set;
 }

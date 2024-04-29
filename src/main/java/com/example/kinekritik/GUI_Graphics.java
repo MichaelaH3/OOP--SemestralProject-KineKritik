@@ -9,7 +9,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 
 
-public class Graphics extends Application {
+public class GUI_Graphics extends Application {
     /*@Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));

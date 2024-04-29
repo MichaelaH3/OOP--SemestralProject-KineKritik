@@ -1,0 +1,34 @@
+package MVC_set;
+
+import VOTING.KineKritik;
+import com.example.kinekritik.*;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class MVC extends Application {
+    public static void main(String[] args){launch(args);}
+
+    public void start(Stage main_Stage){
+        KineKritik model = new KineKritik();
+        Gui_1 view_1 = new Gui_1();
+        GUI_login view_login = new GUI_login();
+        GUI_login_admin view_login_admin = new GUI_login_admin();
+        GUI_login_user view_login_user = new GUI_login_user();
+        GUI_User view_user = new GUI_User();
+        GUI_Critic view_critic = new GUI_Critic();
+        Controller controller = new Controller(model, view_1, view_login, view_login_admin, view_login_user, view_user,view_critic);
+
+        main_Stage.setTitle("KineKritik");
+        main_Stage.setScene(new Scene(view_1.getpane(),800,500));
+        main_Stage.show();
+        view_1.addButtonListener(controller);
+        view_login.addButtonListener(controller);
+        view_login_admin.addButtonListener(controller);
+        view_login_user.addButtonListener(controller);
+        view_user.addButtonListener(controller);
+
+
+    }
+
+}

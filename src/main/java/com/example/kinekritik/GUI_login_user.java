@@ -77,6 +77,10 @@ public class GUI_login_user {
     public Button get_user_log_in() {
         return login;
     }
+    public String getID() {return ID.getText();}
+    public String getUSERNAME(){
+        return USERNAME.getText();
+    }
     public void addButtonListener(EventHandler<ActionEvent> handler){
         login.setOnAction(handler);
     }
@@ -87,5 +91,9 @@ public class GUI_login_user {
 
     public void close() {
         stage.close();
+    }
+    public void clear(){
+        ID.clear();
+        USERNAME.clear();
     }
 }

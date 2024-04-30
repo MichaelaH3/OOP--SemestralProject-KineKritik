@@ -5,18 +5,13 @@ import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
-
-import java.util.Locale;
 
 public class GUI_Critic {
     private Stage stage = new Stage();
@@ -36,9 +31,12 @@ public class GUI_Critic {
     private TextField RATEANIMATED = new TextField();
     private Label List = new Label("List of films in all categories");
     private Label results = new Label("Results by now");
+    private Button show_results = new Button("Show");
+    private Button show_lists = new Button("Show");
     private Button send_vote = new Button("Send");
     private Button Logout = new Button("Log out");
-
+    private TextArea lists_scroll = new TextArea();
+    private TextArea results_scroll = new TextArea();
 
 
     public GUI_Critic(){
@@ -93,13 +91,14 @@ public class GUI_Critic {
 
         Logout.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
-        ScrollPane lists_scroll = new ScrollPane();
+        show_results.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
+        show_lists.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
+
         //private ScrollPane result_scroll = new ScrollPane();
         lists_scroll.setPrefHeight(500);
         lists_scroll.setPrefWidth(200);
 
 
-        ScrollPane results_scroll = new ScrollPane();
         //private ScrollPane result_scroll = new ScrollPane();
         results_scroll.setPrefHeight(500);
         results_scroll.setPrefWidth(200);
@@ -110,15 +109,15 @@ public class GUI_Critic {
 
         VBox voting_labelsBox = new VBox(17);
         voting_labelsBox.setAlignment(Pos.CENTER_LEFT);
-        voting_labelsBox.getChildren().addAll(category, Animated, Comedy, Action);
+        voting_labelsBox.getChildren().addAll(category, Comedy, Action, Animated);
 
         VBox voting_fieldsBox = new VBox(10);
         voting_fieldsBox.setAlignment(Pos.CENTER_RIGHT);
-        voting_fieldsBox.getChildren().addAll(Vote, ANIMATED, COMEDY, ACTION);
+        voting_fieldsBox.getChildren().addAll(Vote, COMEDY, ACTION, ANIMATED);
 
         VBox voting_fieldsBox2 = new VBox(10);
         voting_fieldsBox2.setAlignment(Pos.CENTER_RIGHT);
-        voting_fieldsBox2.getChildren().addAll(Rate, RATEANIMATED, RATECOMEDY, RATEACTION);
+        voting_fieldsBox2.getChildren().addAll(Rate, RATECOMEDY, RATEACTION, RATEANIMATED);
 
         HBox voting = new HBox(10);
         voting.setAlignment(Pos.TOP_CENTER);
@@ -131,12 +130,12 @@ public class GUI_Critic {
 
         VBox left_part = new VBox(20);
         left_part.setAlignment(Pos.CENTER);
-        left_part.getChildren().addAll(List,lists_scroll);
+        left_part.getChildren().addAll(List,lists_scroll, show_lists);
         pane.setLeft(left_part);
 
         VBox right_part = new VBox(20);
         right_part.setAlignment(Pos.CENTER);
-        right_part.getChildren().addAll(results,results_scroll);
+        right_part.getChildren().addAll(results,results_scroll,show_results);
         pane.setRight(right_part);
 
         HBox all = new HBox(20);
@@ -165,8 +164,50 @@ public class GUI_Critic {
     public void addButtonListener(EventHandler<ActionEvent> handler){
         send_vote.setOnAction(handler);
         Logout.setOnAction(handler);
+        show_lists.setOnAction(handler);
+        show_results.setOnAction(handler);
     }
 
+    public String get_comedy_vote() {return COMEDY.getText();}
+    public String get_action_vote() {return ACTION.getText();}
+    public String get_animated_vote() {return ANIMATED.getText();}
+
+    public String get_comedy_rate() {return RATECOMEDY.getText();}
+    public String get_action_rate() {return RATEACTION.getText();}
+    public String get_animated_rate() {return RATEANIMATED.getText();}
+
+    public void show_films(String list){
+        //lists_scroll.clear();
+        lists_scroll.appendText(list);
+    }
+
+    public void show_results(String list){
+        //lists_scroll.clear();
+        results_scroll.appendText(list);
+    }
+
+    public Button get_user_log_out() {
+        return Logout;
+    }
+    public Button get_user_lists() {
+        return show_lists;
+    }
+    public Button get_user_results() {
+        return show_results;
+    }
+    public Button get_user_send() {
+        return send_vote;
+    }
+    public void clear() {
+        lists_scroll.clear();
+        results_scroll.clear();
+    }
+    public void clear_films(){
+        lists_scroll.clear();
+    }
+    public void clear_votes(){
+        results_scroll.clear();
+    }
     public void show() {
         stage.show();
     }
@@ -174,4 +215,5 @@ public class GUI_Critic {
     public void close() {
         stage.close();
     }
+
 }

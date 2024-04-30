@@ -136,11 +136,11 @@ public class GUI_Graphics extends Application {
                     Result.setVisible(true);
 
                     output.appendText("\n________LIST OF COMEDIES________ \n");
-                    output.appendText(vote.print_Comedies());
+                    output.appendText(vote.print_Comedies(5));
                     output.appendText("\n________LIST OF ACTIONS________ \n");
-                    output.appendText(vote.print_Actions());
+                    output.appendText(vote.print_Actions(5));
                     output.appendText("\n________LIST OF ANIMATED FILMS________ \n");
-                    output.appendText(vote.print_AnimatedFilms());
+                    output.appendText(vote.print_AnimatedFilms(5));
                 }
         );
 
@@ -161,7 +161,7 @@ public class GUI_Graphics extends Application {
 
                    resultOutput.appendText("___________________________After voting in category: Comedy_____________________________\n");
 
-                   resultOutput.appendText(vote.print_after_voting_comedies(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
+                   //resultOutput.appendText(vote.print_after_voting_comedies(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
         }
         );
@@ -170,7 +170,7 @@ public class GUI_Graphics extends Application {
 
                     resultOutput.appendText("______________________________After voting in category: Action__________________________\n");
 
-                    resultOutput.appendText(vote.print_after_voting_actions(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
+                    //resultOutput.appendText(vote.print_after_voting_actions(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
                 }
         );
@@ -179,7 +179,7 @@ public class GUI_Graphics extends Application {
 
                     resultOutput.appendText("___________________________After voting in category: Animated_____________________________\n");
 
-                    resultOutput.appendText(vote.print_after_voting_animated(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
+                    //resultOutput.appendText(vote.print_after_voting_animated(Integer.parseInt(average_users.getText()),Integer.parseInt(film_lovers.getText()),Integer.parseInt(film_critics.getText())));
 
                 }
         );

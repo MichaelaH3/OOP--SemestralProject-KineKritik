@@ -42,13 +42,67 @@ public class Controller implements EventHandler<ActionEvent> {
 
         }
         else if(event.getSource() == view_login_user.get_user_log_in()){
-            view_user.show();
+            int userID = Integer.parseInt(view_login_user.getID());
+            String userUsername = view_login_user.getUSERNAME();
+
+            if(userID > 10000 && userID<13001){
+                view_critic.show();
+            } else {
+                view_user.show();
+            }
+            //view_user.show();
+            model.addUser(userID,userUsername);
             view_login_user.close();
         }
+        else if(event.getSource() == view_user.get_user_lists()){
+            view_user.clear_films();
+            //view_user.show_films(model.print_Comedies(model.get_n_comedies()) + model.print_Actions(model.get_n_actions()) + model.print_AnimatedFilms(model.get_n_animated()));
+            view_user.show_films(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
+
+        }
+        else if(event.getSource() == view_user.get_user_results()){
+            view_user.clear_votes();
+            view_user.show_results(model.print_after_voting_comedies(model.get_n_comedies()) + model.print_after_voting_actions(model.get_n_actions()) + model.print_after_voting_animated(model.get_n_animated()));
+            //view_user.show_results(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
+        }
+        else if(event.getSource() == view_user.get_user_send()){
+            model.vote_as_logged_in(Integer.parseInt(view_user.get_comedy_vote()),Integer.parseInt(view_user.get_action_vote()),Integer.parseInt(view_user.get_animated_vote()));
+            view_user.get_user_send().setVisible(false);
+        }
+        else if(event.getSource() == view_critic.get_user_send()){
+            model.vote_rate_as_logged_in(Integer.parseInt(view_critic.get_comedy_vote()),Integer.parseInt(view_critic.get_comedy_rate()),Integer.parseInt(view_critic.get_action_vote()),Integer.parseInt(view_critic.get_action_rate()),Integer.parseInt(view_critic.get_animated_vote()),Integer.parseInt(view_critic.get_animated_rate()));
+            view_critic.get_user_send().setVisible(false);
+        }
+
+        else if(event.getSource() == view_critic.get_user_lists()){
+            view_critic.clear_films();
+            //view_critic.show_films(model.print_Comedies(model.get_n_comedies()) + model.print_Actions(model.get_n_actions()) + model.print_AnimatedFilms(model.get_n_animated()));
+            view_critic.show_films(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
+
+        }
+        else if(event.getSource() == view_critic.get_user_results()){
+            view_critic.clear_votes();
+            view_critic.show_results(model.print_after_voting_comedies(model.get_n_comedies()) + model.print_after_voting_actions(model.get_n_actions()) + model.print_after_voting_animated(model.get_n_animated()));
+            //view_critic.show_results(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
+        }
+
+
         else if(event.getSource() == view_user.get_user_log_out()){
             Stage view_1_stage = (Stage)view_1.getpane().getScene().getWindow();
             view_1_stage.show();
+            view_user.get_user_send().setVisible(true);
+            view_user.clear();
+            view_login_user.clear();
             view_user.close();
+        }
+
+        else if(event.getSource() == view_critic.get_user_log_out()){
+            Stage view_1_stage = (Stage)view_1.getpane().getScene().getWindow();
+            view_1_stage.show();
+            view_user.get_user_send().setVisible(true);
+            view_critic.clear();
+            view_login_user.clear();
+            view_critic.close();
         }
     }
 }

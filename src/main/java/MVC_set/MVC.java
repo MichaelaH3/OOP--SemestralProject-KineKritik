@@ -1,6 +1,7 @@
 package MVC_set;
 
 import VOTING.KineKritik;
+import VOTING.SpecialVoteSetup;
 import com.example.kinekritik.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -11,6 +12,13 @@ public class MVC extends Application {
 
     public void start(Stage main_Stage){
         KineKritik model = new KineKritik();
+        model.set_n_films(5,5,5);
+        model.set_n_users(10,10,10);
+        model.create_lists();
+        model.create_users(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics(), new SpecialVoteSetup());
+        model.firs_random_voting(10,10,10);
+
+
         Gui_1 view_1 = new Gui_1();
         GUI_login view_login = new GUI_login();
         GUI_login_admin view_login_admin = new GUI_login_admin();
@@ -27,6 +35,7 @@ public class MVC extends Application {
         view_login_admin.addButtonListener(controller);
         view_login_user.addButtonListener(controller);
         view_user.addButtonListener(controller);
+        view_critic.addButtonListener(controller);
 
 
     }

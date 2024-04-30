@@ -74,4 +74,8 @@ public class GUI_login_admin {
     public void close() {
         stage.close();
     }
+    public void clear(){
+        id.clear();
+        password.clear();
+    }
 }

@@ -110,7 +110,7 @@ public class GUI_User {
         pane.setRight(right_part);
 
         HBox all = new HBox(20);
-        //all.setAlignment(Pos.CENTER);
+        all.setAlignment(Pos.CENTER);
         all.getChildren().addAll(left_part, middle_part, right_part);
 
 
@@ -164,6 +164,9 @@ public class GUI_User {
     public void clear() {
         lists_scroll.clear();
         results_scroll.clear();
+        COMEDY.clear();
+        ACTION.clear();
+        ANIMATED.clear();
 
     }
 

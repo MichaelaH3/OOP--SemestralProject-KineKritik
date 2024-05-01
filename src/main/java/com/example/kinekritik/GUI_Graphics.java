@@ -135,12 +135,12 @@ public class GUI_Graphics extends Application {
                     ShowUsers.setVisible(true);
                     Result.setVisible(true);
 
-                    output.appendText("\n________LIST OF COMEDIES________ \n");
+                    /*output.appendText("\n________LIST OF COMEDIES________ \n");
                     output.appendText(vote.print_Comedies(5));
                     output.appendText("\n________LIST OF ACTIONS________ \n");
                     output.appendText(vote.print_Actions(5));
                     output.appendText("\n________LIST OF ANIMATED FILMS________ \n");
-                    output.appendText(vote.print_AnimatedFilms(5));
+                    output.appendText(vote.print_AnimatedFilms(5));*/
                 }
         );
 
@@ -187,7 +187,7 @@ public class GUI_Graphics extends Application {
         Result.setOnAction(e -> {
                 output.clear();
                 output.appendText("____________________Results___________________\n\n");
-                output.appendText(vote.results());
+                //output.appendText(vote.results());
                 }
         );
     }

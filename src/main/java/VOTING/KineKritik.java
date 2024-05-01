@@ -4,6 +4,7 @@ import CATEGORY.*;
 import CHARACTERS.*;
 
 import java.util.Random;
+import java.util.Arrays;
 
 public class KineKritik {
 
@@ -11,6 +12,7 @@ public class KineKritik {
     private Comedy[] comedies;
     private Action[] actions;
     private AnimatedFilm[] animatedFilms;
+    private Admin admin;
 
     private int n_average_users;
     private int n_film_lovers;
@@ -61,7 +63,7 @@ public class KineKritik {
     public void create_users(int n_average_users, int n_film_lovers, int n_film_critics, First_game gameSetup) {
         int sum = n_average_users + n_film_lovers + n_film_critics;
         average_user = new AverageUser[sum];
-
+        admin = new Admin(this);
         gameSetup.setup(average_user, n_average_users, n_film_lovers, n_film_critics, sum);
     }
 
@@ -232,7 +234,7 @@ public class KineKritik {
         return output;
     }
 
-    public String results() {
+    public String results(int n_comedies, int n_actions, int n_animated) {
         String output = "";
 
         int index_comedies = 0;
@@ -242,24 +244,25 @@ public class KineKritik {
         int max_comedies = 0;
         int max_actions = 0;
         int max_animated = 0;
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < n_comedies; i++) {
             if (comedies[i].get_number_of_votes() > max_comedies) {
                 max_comedies = comedies[i].get_number_of_votes();
                 index_comedies = i;
             }
-            ;
+        }
+        for (int i = 0; i < n_actions; i++) {
             if (actions[i].get_number_of_votes() > max_actions) {
                 max_actions = actions[i].get_number_of_votes();
                 index_actions = i;
             }
-            ;
+        }
+        for (int i = 0; i < n_animated; i++) {
             if (animatedFilms[i].get_number_of_votes() > max_animated) {
                 max_animated = animatedFilms[i].get_number_of_votes();
                 index_animated = i;
             }
-            ;
-        }
 
+        }
 
         output = "The winner in category Comedy: " + comedies[index_comedies].get_title() + "\n" + "The winner in category Action: " + actions[index_actions].get_title() + "\n" + "The winner in category AnimatedFilm: " + animatedFilms[index_animated].get_title() + "\n";
         if (max_comedies > max_animated && max_comedies > max_actions) {
@@ -306,25 +309,25 @@ public class KineKritik {
         return output;
     }
 
-    public String print_Comedies(int number) {
+    public String print_Comedies() {
         String output = "______________Comedies:_______________ \n";
-        for (int i = 0; i < number; i++) {
+        for (int i = 0; i < n_comedies; i++) {
             output += (i+1)+". " +comedies[i].get_title() + "\n";
         }
         return output;
     }
 
-    public String print_Actions(int number) {
+    public String print_Actions() {
         String output = "______________Actions:_______________\n";
-        for (int i = 0; i < number; i++) {
+        for (int i = 0; i < n_actions; i++) {
             output += (i+1) + ". " + actions[i].get_title() + "\n";
         }
         return output;
     }
 
-    public String print_AnimatedFilms(int number) {
+    public String print_AnimatedFilms() {
         String output = "______________Animated:_______________\n";
-        for (int i = 0; i < number; i++) {
+        for (int i = 0; i < n_animated; i++) {
             output += (i+1)+". "+ animatedFilms[i].get_title() + "\n";
         }
         return output;
@@ -404,5 +407,73 @@ public class KineKritik {
         ((FilmCritic) average_user[average_user.length-1]).rateFilm(animatedFilms[animated_number-1]);
 
     }
+
+    public void add(String title, String category){
+        admin.add_new_Film(title, category);
+    }
+    public void remove(String title, String category){
+        admin.remove_Film(title, category);
+    }
+
+    public void add_new_Film(String title, String category) {
+        if (category.equalsIgnoreCase("comedy")) {
+            Comedy newComedy = new Comedy();
+            newComedy.add_title(title);
+            comedies = Arrays.copyOf(comedies, comedies.length + 1);
+            comedies[comedies.length - 1] = newComedy;
+            n_comedies++;
+        } else if (category.equalsIgnoreCase("action")) {
+            Action newAction = new Action();
+            newAction.add_title(title);
+            actions = Arrays.copyOf(actions, actions.length + 1);
+            actions[actions.length - 1] = newAction;
+            n_actions++;
+        } else if (category.equalsIgnoreCase("animated")) {
+            AnimatedFilm newAnimatedFilm = new AnimatedFilm();
+            newAnimatedFilm.add_title(title);
+            animatedFilms = Arrays.copyOf(animatedFilms, animatedFilms.length + 1);
+            animatedFilms[animatedFilms.length - 1] = newAnimatedFilm;
+            n_animated++;
+        }
+    }
+
+    public void remove_old_Film(String title, String category) {
+        if (category.equalsIgnoreCase("comedy")) {
+            for (int i = 0; i < comedies.length; i++) {
+                if (comedies[i].get_title().equalsIgnoreCase(title)) {
+                    for (int j = i; j < comedies.length - 1; j++) {
+                        comedies[j] = comedies[j + 1];
+                    }
+                    comedies = Arrays.copyOf(comedies, comedies.length - 1);
+                    n_comedies--;
+                    break;
+                }
+            }
+        } else if (category.equalsIgnoreCase("action")) {
+            for (int i = 0; i < actions.length; i++) {
+                if (actions[i].get_title().equalsIgnoreCase(title)) {
+                    for (int j = i; j < actions.length - 1; j++) {
+                        actions[j] = actions[j + 1];
+                    }
+                    actions = Arrays.copyOf(actions, actions.length - 1);
+                    n_actions--;
+                    break;
+                }
+            }
+        } else if (category.equalsIgnoreCase("animated")) {
+            for (int i = 0; i < animatedFilms.length; i++) {
+                if (animatedFilms[i].get_title().equalsIgnoreCase(title)) {
+                    for (int j = i; j < animatedFilms.length - 1; j++) {
+                        animatedFilms[j] = animatedFilms[j + 1];
+                    }
+                    animatedFilms = Arrays.copyOf(animatedFilms, animatedFilms.length - 1);
+                    n_animated--;
+                    break;
+                }
+            }
+        }
+    }
+
+
 }
 

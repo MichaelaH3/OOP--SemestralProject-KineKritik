@@ -63,6 +63,9 @@ public class GUI_login_admin {
         Scene scene = new Scene(pane, 400, 300);
         stage.setScene(scene);
     }
+    public Button get_admin_log_in() {
+        return login;
+    }
 
     public void addButtonListener(EventHandler<ActionEvent> handler){
         login.setOnAction(handler);

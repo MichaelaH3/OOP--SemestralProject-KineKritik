@@ -33,6 +33,21 @@ public class KineKritik {
         this.n_animated = n_animated;
     }
 
+    public void setComedies(Comedy[] comedies) {
+        this.comedies = comedies;
+        n_comedies++;
+    }
+
+    public void setActions(Action[] actions) {
+        this.actions = actions;
+        n_actions++;
+    }
+
+    public void setAnimatedFilms(AnimatedFilm[] animatedFilms) {
+        this.animatedFilms = animatedFilms;
+        n_animated++;
+    }
+
 
     public int get_N_average_users(){
         return n_average_users;
@@ -261,7 +276,6 @@ public class KineKritik {
                 max_animated = animatedFilms[i].get_number_of_votes();
                 index_animated = i;
             }
-
         }
 
         output = "The winner in category Comedy: " + comedies[index_comedies].get_title() + "\n" + "The winner in category Action: " + actions[index_actions].get_title() + "\n" + "The winner in category AnimatedFilm: " + animatedFilms[index_animated].get_title() + "\n";
@@ -309,7 +323,7 @@ public class KineKritik {
         return output;
     }
 
-    public String print_Comedies() {
+   /* public String print_Comedies() {
         String output = "______________Comedies:_______________ \n";
         for (int i = 0; i < n_comedies; i++) {
             output += (i+1)+". " +comedies[i].get_title() + "\n";
@@ -329,6 +343,42 @@ public class KineKritik {
         String output = "______________Animated:_______________\n";
         for (int i = 0; i < n_animated; i++) {
             output += (i+1)+". "+ animatedFilms[i].get_title() + "\n";
+        }
+        return output;
+    }*/
+
+    public String print_Comedies() {
+        String output = "______________Comedies:_______________ \n";
+        for (int i = 0; i < n_comedies; i++) {
+            String filmTitle = comedies[i].get_title();
+            if (comedies[i].has_Star()) {
+                filmTitle += " *";
+            }
+            output += (i + 1) + ". " + filmTitle + "\n";
+        }
+        return output;
+    }
+
+    public String print_Actions() {
+        String output = "______________Actions:_______________\n";
+        for (int i = 0; i < n_actions; i++) {
+            String filmTitle = actions[i].get_title();
+            if (actions[i].has_Star()) {
+                filmTitle += " *";
+            }
+            output += (i + 1) + ". " + filmTitle + "\n";
+        }
+        return output;
+    }
+
+    public String print_AnimatedFilms() {
+        String output = "______________Animated:_______________\n";
+        for (int i = 0; i < n_animated; i++) {
+            String filmTitle = animatedFilms[i].get_title();
+            if (animatedFilms[i].has_Star()) {
+                filmTitle += " *";
+            }
+            output += (i + 1) + ". " + filmTitle + "\n";
         }
         return output;
     }
@@ -409,71 +459,54 @@ public class KineKritik {
     }
 
     public void add(String title, String category){
-        admin.add_new_Film(title, category);
-    }
-    public void remove(String title, String category){
-        admin.remove_Film(title, category);
+        admin.add_new_Film(title, category, comedies,actions,animatedFilms);
     }
 
-    public void add_new_Film(String title, String category) {
+    public void add_S(String filmTitle, String category) {
+        Film[] films = null;
+        String additional_title = null;
         if (category.equalsIgnoreCase("comedy")) {
-            Comedy newComedy = new Comedy();
-            newComedy.add_title(title);
-            comedies = Arrays.copyOf(comedies, comedies.length + 1);
-            comedies[comedies.length - 1] = newComedy;
-            n_comedies++;
+            films = comedies;
+            additional_title = " (Comedy)";
         } else if (category.equalsIgnoreCase("action")) {
-            Action newAction = new Action();
-            newAction.add_title(title);
-            actions = Arrays.copyOf(actions, actions.length + 1);
-            actions[actions.length - 1] = newAction;
-            n_actions++;
+            films = actions;
+            additional_title = " (Action)";
         } else if (category.equalsIgnoreCase("animated")) {
-            AnimatedFilm newAnimatedFilm = new AnimatedFilm();
-            newAnimatedFilm.add_title(title);
-            animatedFilms = Arrays.copyOf(animatedFilms, animatedFilms.length + 1);
-            animatedFilms[animatedFilms.length - 1] = newAnimatedFilm;
-            n_animated++;
+            films = animatedFilms;
+            additional_title = " (Animated film)";
         }
-    }
 
-    public void remove_old_Film(String title, String category) {
-        if (category.equalsIgnoreCase("comedy")) {
-            for (int i = 0; i < comedies.length; i++) {
-                if (comedies[i].get_title().equalsIgnoreCase(title)) {
-                    for (int j = i; j < comedies.length - 1; j++) {
-                        comedies[j] = comedies[j + 1];
-                    }
-                    comedies = Arrays.copyOf(comedies, comedies.length - 1);
-                    n_comedies--;
-                    break;
-                }
-            }
-        } else if (category.equalsIgnoreCase("action")) {
-            for (int i = 0; i < actions.length; i++) {
-                if (actions[i].get_title().equalsIgnoreCase(title)) {
-                    for (int j = i; j < actions.length - 1; j++) {
-                        actions[j] = actions[j + 1];
-                    }
-                    actions = Arrays.copyOf(actions, actions.length - 1);
-                    n_actions--;
-                    break;
-                }
-            }
-        } else if (category.equalsIgnoreCase("animated")) {
-            for (int i = 0; i < animatedFilms.length; i++) {
-                if (animatedFilms[i].get_title().equalsIgnoreCase(title)) {
-                    for (int j = i; j < animatedFilms.length - 1; j++) {
-                        animatedFilms[j] = animatedFilms[j + 1];
-                    }
-                    animatedFilms = Arrays.copyOf(animatedFilms, animatedFilms.length - 1);
-                    n_animated--;
-                    break;
+        if (films != null) {
+            String title = filmTitle + additional_title;
+            for (Film film : films) {
+                if (film != null && film.get_title().equalsIgnoreCase(title)) {
+                    admin.add_Star_To_Film(new Star(), film);
+                    return;
                 }
             }
         }
     }
 
+
+
+
+    public int Error(String i){
+        int ret = 0;
+        try{
+            if(i.equals("1")){
+                ret =1;
+                throw new Error(0);
+            }
+            else if(!i.equals(admin.get_Password())){
+                ret = 1;
+                throw new Error(1);
+            }
+        }
+        catch (Error e){
+            e.show_Allert();
+        }
+        return ret;
+    }
 
 }
 

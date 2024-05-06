@@ -2,7 +2,7 @@ package CHARACTERS;
 
 import CATEGORY.*;
 
-public class AverageUser {
+public class AverageUser implements User{
     private int ID;
     private String username;
     protected int strength_of_vote = 1;

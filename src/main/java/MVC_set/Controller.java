@@ -31,6 +31,7 @@ public class Controller implements EventHandler<ActionEvent> {
         this.view_admin = view_admin;
     }
 
+
     public void handle(ActionEvent event){
         if(event.getSource() == view_1.getLoginButton()){
             view_login.show();
@@ -62,9 +63,19 @@ public class Controller implements EventHandler<ActionEvent> {
 
         else if(event.getSource() == view_login_admin.get_admin_log_in()){
 
-            view_admin.show();
-            view_login_admin.close();
+            int a = 0;
+            if(view_login_admin.getPASSWORD().isEmpty()||view_login_admin.getID().isEmpty()){
+                a = model.Error("1");
+            }else if(!(view_login_admin.getPASSWORD().isEmpty() && view_login_admin.getID().isEmpty())){
+                a = model.Error(view_login_admin.getPASSWORD());
+            }
+            if(a ==0){
+                view_admin.show();
+                view_login_admin.close();
+            }
+
         }
+
 
 
         else if(event.getSource() == view_user.get_user_lists()){
@@ -101,22 +112,31 @@ public class Controller implements EventHandler<ActionEvent> {
             //view_critic.show_results(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
         }
         else if(event.getSource() == view_admin.get_user_voters()){
-            view_admin.clear_films();
+            view_admin.clear_users();
             view_admin.show_users(model.print_Voters(model.get_N_average_users(),model.get_N_film_lovers(),model.get_N_film_critics()));
         }
         else if(event.getSource() == view_admin.get_user_winners()){
             view_admin.clear_winners();
             view_admin.show_winners(model.results(model.get_n_comedies(),model.get_n_actions(),model.get_n_animated()));
         }
+        else if(event.getSource() == view_admin.get_user_films()){
+            view_admin.clear_films();
+            view_admin.show_films(model.print_Comedies()+ model.print_Actions()+ model.print_AnimatedFilms());
+        }
         else if(event.getSource() == view_admin.get_user_add_film()){
             model.add(view_admin.get_add_film_title(), view_admin.get_add_film_category());
             view_admin.clear_add();
         }
-        else if(event.getSource() == view_admin.get_user_remove_film()){
+        else if(event.getSource() == view_admin.get_user_add_star()){
+            model.add_S(view_admin.get_add_star_title(), view_admin.get_add_star_category());
+            view_admin.clear_star();
+        }
+
+        /*else if(event.getSource() == view_admin.get_user_remove_film()){
             model.remove(view_admin.get_remove_film_title(), view_admin.get_remove_film_category());
             System.out.println(view_admin.get_remove_film_title()+ view_admin.get_remove_film_category());
             view_admin.clear_remove();
-        }
+        }*/
 
 
         else if(event.getSource() == view_user.get_user_log_out()){

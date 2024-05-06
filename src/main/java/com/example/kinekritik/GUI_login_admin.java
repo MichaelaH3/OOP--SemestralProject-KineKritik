@@ -66,6 +66,10 @@ public class GUI_login_admin {
     public Button get_admin_log_in() {
         return login;
     }
+    public String getID() {return id.getText();}
+    public String getPASSWORD(){
+        return password.getText();
+    }
 
     public void addButtonListener(EventHandler<ActionEvent> handler){
         login.setOnAction(handler);

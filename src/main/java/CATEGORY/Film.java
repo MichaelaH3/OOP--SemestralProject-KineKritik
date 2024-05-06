@@ -6,6 +6,7 @@ public abstract class Film implements Votes{
     private String Title;
     private int votes = 0;
     private boolean rated = false;
+    private Star star;
 
 
     private int graphics_quality;
@@ -17,9 +18,21 @@ public abstract class Film implements Votes{
 
     public Film(){
         Random random = new Random();
+        this.star = null;
         this.graphics_quality = random.nextInt(0,10);
         this.sound_quality = random.nextInt(0,10);
         this.acting_quality = random.nextInt(0,10);
+    }
+
+    public void add_Star(Star star) {
+        this.star = star;
+    }
+
+    public boolean has_Star() {
+        if(star != null){
+            return true;
+        }
+        return false;
     }
 
     public void increment_votes(int votesToAdd) {

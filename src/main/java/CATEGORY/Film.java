@@ -28,12 +28,15 @@ public abstract class Film implements Votes{
         this.star = star;
     }
 
+    public Star get_star(){return star;}
+
     public boolean has_Star() {
         if(star != null){
             return true;
         }
         return false;
     }
+
 
     public void increment_votes(int votesToAdd) {
         this.votes += votesToAdd;

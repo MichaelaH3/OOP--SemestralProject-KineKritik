@@ -20,6 +20,10 @@ public class KineKritik {
     private int n_comedies;
     private int n_actions;
     private int n_animated;
+    private Voting_Results_Observer<Film> votingObserver;
+    public KineKritik() {
+        votingObserver = new Voting_Results_Observer<>();
+    }
 
     public void set_n_users(int n_average_users, int n_film_lovers, int n_film_critics){
         this.n_average_users = n_average_users;
@@ -114,8 +118,7 @@ public class KineKritik {
 
     }
 
-    public KineKritik() {
-    }
+
 
     /*public String vypisujem(int n_average_users, int n_film_lovers){
         int sum = n_average_users + n_film_lovers;
@@ -142,6 +145,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(comedies[index_of_voting]);
             }
+            votingObserver.updateVotes(comedies[index_of_voting]);
         }
 
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
@@ -153,6 +157,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(actions[index_of_voting]);
             }
+            votingObserver.updateVotes(actions[index_of_voting]);
         }
 
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
@@ -164,6 +169,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(animatedFilms[index_of_voting]);
             }
+            votingObserver.updateVotes(animatedFilms[index_of_voting]);
         }
 
 
@@ -279,13 +285,14 @@ public class KineKritik {
         }
 
         output = "The winner in category Comedy: " + comedies[index_comedies].get_title() + "\n" + "The winner in category Action: " + actions[index_actions].get_title() + "\n" + "The winner in category AnimatedFilm: " + animatedFilms[index_animated].get_title() + "\n";
-        if (max_comedies > max_animated && max_comedies > max_actions) {
+        /*if (max_comedies > max_animated && max_comedies > max_actions) {
             output += "The best film of all: " + comedies[index_comedies].get_title();
         } else if (max_comedies < max_animated && max_animated > max_actions) {
             output += "The best film of all: " + animatedFilms[index_animated].get_title();
         } else if (max_comedies < max_actions && max_actions > max_animated) {
             output += "The best film of all: " + actions[index_actions].get_title();
-        }
+        }*/
+        output += votingObserver.displayWinner();
         return output;
     }
 
@@ -352,7 +359,7 @@ public class KineKritik {
         for (int i = 0; i < n_comedies; i++) {
             String filmTitle = comedies[i].get_title();
             if (comedies[i].has_Star()) {
-                filmTitle += " *";
+                filmTitle += " - awarded with * (" + comedies[i].get_star().get_type() + ")";
             }
             output += (i + 1) + ". " + filmTitle + "\n";
         }
@@ -364,7 +371,7 @@ public class KineKritik {
         for (int i = 0; i < n_actions; i++) {
             String filmTitle = actions[i].get_title();
             if (actions[i].has_Star()) {
-                filmTitle += " *";
+                filmTitle += " - awarded with * (" + actions[i].get_star().get_type() + ")";
             }
             output += (i + 1) + ". " + filmTitle + "\n";
         }
@@ -376,7 +383,7 @@ public class KineKritik {
         for (int i = 0; i < n_animated; i++) {
             String filmTitle = animatedFilms[i].get_title();
             if (animatedFilms[i].has_Star()) {
-                filmTitle += " *";
+                filmTitle += " - awarded with * (" + animatedFilms[i].get_star().get_type() + ")";
             }
             output += (i + 1) + ". " + filmTitle + "\n";
         }
@@ -442,6 +449,10 @@ public class KineKritik {
         average_user[average_user.length-1].vote_with_tickets(actions[action_number-1]);
         average_user[average_user.length-1].vote_with_tickets(animatedFilms[animated_number-1]);
 
+        votingObserver.updateVotes(comedies[comedy_number - 1]);
+        votingObserver.updateVotes(actions[action_number - 1]);
+        votingObserver.updateVotes(animatedFilms[animated_number - 1]);
+
     }
     public void vote_rate_as_logged_in(int comedy_number, int comedy_rate, int action_number, int action_rate, int animated_number, int animated_rate){
         ((FilmCritic) average_user[average_user.length-1]).set_individual_rate(comedy_rate);
@@ -455,6 +466,10 @@ public class KineKritik {
         ((FilmCritic) average_user[average_user.length-1]).set_individual_rate(animated_rate);
         average_user[average_user.length-1].vote_with_tickets(animatedFilms[animated_number-1]);
         ((FilmCritic) average_user[average_user.length-1]).rateFilm(animatedFilms[animated_number-1]);
+
+        votingObserver.updateVotes(comedies[comedy_number - 1]);
+        votingObserver.updateVotes(actions[action_number - 1]);
+        votingObserver.updateVotes(animatedFilms[animated_number - 1]);
 
     }
 
@@ -480,7 +495,21 @@ public class KineKritik {
             String title = filmTitle + additional_title;
             for (Film film : films) {
                 if (film != null && film.get_title().equalsIgnoreCase(title)) {
-                    admin.add_Star_To_Film(new Star(), film);
+                    if(!film.has_Star()){
+                        admin.add_Star_To_Film(new Star("Bronze"), film);
+                    }
+                    else{
+                        if(film.get_star().get_type().equals("Bronze")){
+                            admin.add_Star_To_Film(new Star("Silver"), film);
+                        }
+                        else if(film.get_star().get_type().equals("Silver")){
+                            admin.add_Star_To_Film(new Star("Golden"), film);
+                        }
+                        else if(film.get_star().get_type().equals("Golden")){
+                            admin.add_Star_To_Film(new Star("Golden"), film);
+                        }
+                    }
+                    //admin.add_Star_To_Film(new Star(), film);
                     return;
                 }
             }

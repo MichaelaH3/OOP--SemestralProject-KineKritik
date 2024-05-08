@@ -4,8 +4,16 @@ import CHARACTERS.*;
 
 import java.util.Random;
 
+
+/**
+ * Trieda SpecialVoteSetup implementuje rozhranie First_game a slúži na nastavenie systému
+ */
 public class SpecialVoteSetup implements First_game {
-   private String[] usernames = {
+
+    /**
+     * pole používateľských mien, na náhodný výber pri vytvorení počiatočných používateľov po spustení systému
+     */
+    private String[] usernames = {
             "popcornlover",
             "cinemafreak",
             "filmgeek",
@@ -57,6 +65,15 @@ public class SpecialVoteSetup implements First_game {
             "movieenthusiast"
     };
     Random random = new Random();
+
+    /**
+     * metóda nastavuje počiatočných používateľov na náhodnej báze
+     * @param average_users - pole používateľov
+     * @param n_average_users - počet bežných používateľov
+     * @param n_film_lovers - počet filmových nadšencov
+     * @param n_film_critics - počet filmových kritikov
+     * @param sum - celkový počet používateľov
+     */
     public void setup(AverageUser[] average_users, int n_average_users, int n_film_lovers, int n_film_critics, int sum) {
         for(int i = 0; i< n_average_users; i++){
             average_users[i] = switch(i%11){

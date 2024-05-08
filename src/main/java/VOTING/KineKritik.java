@@ -145,7 +145,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(comedies[index_of_voting]);
             }
-            votingObserver.updateVotes(comedies[index_of_voting]);
+            votingObserver.update_Votes(comedies[index_of_voting]);
         }
 
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
@@ -157,7 +157,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(actions[index_of_voting]);
             }
-            votingObserver.updateVotes(actions[index_of_voting]);
+            votingObserver.update_Votes(actions[index_of_voting]);
         }
 
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
@@ -169,7 +169,7 @@ public class KineKritik {
                 ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
                 ((FilmCritic) average_user[i]).rateFilm(animatedFilms[index_of_voting]);
             }
-            votingObserver.updateVotes(animatedFilms[index_of_voting]);
+            votingObserver.update_Votes(animatedFilms[index_of_voting]);
         }
 
 
@@ -292,7 +292,7 @@ public class KineKritik {
         } else if (max_comedies < max_actions && max_actions > max_animated) {
             output += "The best film of all: " + actions[index_actions].get_title();
         }*/
-        output += votingObserver.displayWinner();
+        output += votingObserver.display_Winner();
         return output;
     }
 
@@ -449,9 +449,9 @@ public class KineKritik {
         average_user[average_user.length-1].vote_with_tickets(actions[action_number-1]);
         average_user[average_user.length-1].vote_with_tickets(animatedFilms[animated_number-1]);
 
-        votingObserver.updateVotes(comedies[comedy_number - 1]);
-        votingObserver.updateVotes(actions[action_number - 1]);
-        votingObserver.updateVotes(animatedFilms[animated_number - 1]);
+        votingObserver.update_Votes(comedies[comedy_number - 1]);
+        votingObserver.update_Votes(actions[action_number - 1]);
+        votingObserver.update_Votes(animatedFilms[animated_number - 1]);
 
     }
     public void vote_rate_as_logged_in(int comedy_number, int comedy_rate, int action_number, int action_rate, int animated_number, int animated_rate){
@@ -467,9 +467,9 @@ public class KineKritik {
         average_user[average_user.length-1].vote_with_tickets(animatedFilms[animated_number-1]);
         ((FilmCritic) average_user[average_user.length-1]).rateFilm(animatedFilms[animated_number-1]);
 
-        votingObserver.updateVotes(comedies[comedy_number - 1]);
-        votingObserver.updateVotes(actions[action_number - 1]);
-        votingObserver.updateVotes(animatedFilms[animated_number - 1]);
+        votingObserver.update_Votes(comedies[comedy_number - 1]);
+        votingObserver.update_Votes(actions[action_number - 1]);
+        votingObserver.update_Votes(animatedFilms[animated_number - 1]);
 
     }
 

@@ -1,36 +1,29 @@
 package CATEGORY;
 
-import java.util.List;
-import java.util.ArrayList;
-
+/**
+ * Trieda Comedy predstavuje komédiu, je odvodená od triedy Film a implementuje rozhranie Votes
+ */
 public class Comedy extends Film implements Votes {
-
-    /*private List<Film> movies;
-
-    public Comedy() {
-        movies = new ArrayList<>();
-        initializeMovies();
-    }
-
-    private void initializeMovies() {
-        movies.add(new Film("The Hangover", "Comedy"));
-        movies.add(new Film("Superbad", "Comedy"));
-        movies.add(new Film("Dumb and Dumber", "Comedy"));
-        movies.add(new Film("Anchorman", "Comedy"));
-        movies.add(new Film("Bridesmaids", "Comedy"));
-    }
-
-    public List<Film> getMovies() {
-        return movies;
-    }*/
-
+    /**
+     * metóda pridáva názov filmu, pričom prekonáva metódu triedy film tým že pridá k názvu aj názov kategórie filmu
+     * @param title názov filmu na pridanie
+     */
     public void add_title(String title) {
         super.add_title(title + " (Comedy)");
     }
+
+    /**
+     * metóda pridáva k filmu hviezdu
+     * @param star hviezda na pridanie k filmu
+     */
     public void add_Star(Star star) {
         super.add_Star(star);
     }
-    @Override
+
+    /**
+     * metóda zisťuje, či má film hviezdu
+     * @return True ak má hviezdu, inak False
+     */
     public boolean has_Star() {
         return super.has_Star();
     }

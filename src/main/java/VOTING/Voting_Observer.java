@@ -3,7 +3,22 @@ package VOTING;
 import CATEGORY.Film;
 import CATEGORY.Votes;
 
+
+/**
+ * Rozhranie Voting_Observer definuje metódy, ktoré oberver hlasovania musí implementovať
+ * Toto rozhranie je generické, pričom typ T musí byť podtypom triedy Film a implementovať rozhranie Votes
+ * @param <T> typ filmu
+ */
 public interface Voting_Observer<T extends Film & Votes> {
-    void updateVotes(T movie);
-    String displayWinner();
+    /**
+     * metóda aktualizuje priebeh hlasovania pre zadaný film
+     * @param film
+     */
+    void update_Votes(T film);
+
+    /**
+     * metóda zobrazuje víťaza hlasovania
+     * @return správa o víťazovi
+     */
+    String display_Winner();
 }

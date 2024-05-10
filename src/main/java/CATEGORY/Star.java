@@ -1,9 +1,15 @@
 package CATEGORY;
+
+import java.io.Serializable;
+
 /**
  * Trieda Star reprezentuje hviezdu, ktorú dokáže admin priradiť filmu
  */
-public class Star {
-    private String type;   // reprezentuje typ hviezdy
+public class Star implements Serializable {
+    /**
+     * atribút reprezentujúci typ hviezdy
+     */
+    private String type;
 
     /**
      * Konštruuje novu hviezdu so zadaným typom
@@ -22,7 +28,7 @@ public class Star {
 
     /**
      * nastavuje nový typ hviezdy
-     * @param type
+     * @param type - typ hviezdy
      */
     public void set_type(String type){
         this.type = type;

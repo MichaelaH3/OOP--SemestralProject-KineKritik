@@ -9,4 +9,8 @@ module com.example.kinekritik {
     exports com.example.kinekritik;
 
     exports MVC_set;
+    exports VOTING;
+    exports OTHER;
+    exports CHARACTERS;
+    exports CATEGORY;
 }

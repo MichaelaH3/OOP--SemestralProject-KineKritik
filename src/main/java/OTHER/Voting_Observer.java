@@ -1,4 +1,4 @@
-package VOTING;
+package OTHER;
 
 import CATEGORY.Film;
 import CATEGORY.Votes;
@@ -12,7 +12,7 @@ import CATEGORY.Votes;
 public interface Voting_Observer<T extends Film & Votes> {
     /**
      * metóda aktualizuje priebeh hlasovania pre zadaný film
-     * @param film
+     * @param film - zadaný film
      */
     void update_Votes(T film);
 

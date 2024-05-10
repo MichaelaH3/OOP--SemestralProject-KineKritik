@@ -39,7 +39,8 @@ public class MVC extends Application {
         GUI_User view_user = new GUI_User();
         GUI_Critic view_critic = new GUI_Critic();
         GUI_Admin view_admin = new GUI_Admin();
-        Controller controller = new Controller(model, view_1, view_login, view_login_admin, view_login_user, view_user,view_critic,view_admin);
+        GUI_graphs view_graphs = new GUI_graphs();
+        Controller controller = new Controller(model, view_1, view_login, view_login_admin, view_login_user, view_user,view_critic,view_admin, view_graphs);
 
         main_Stage.setTitle("KineKritik");
         main_Stage.setScene(new Scene(view_1.getpane(),800,500));

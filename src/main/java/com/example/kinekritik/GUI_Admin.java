@@ -11,6 +11,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
@@ -122,6 +123,21 @@ public class GUI_Admin {
      */
     private Button logout = new Button("Log out");
 
+    /**
+     * atribút tlačidla pre načítanie dát, uložených v rámci serializácie
+     */
+    private Button load = new Button("Load");
+    /**
+     * atribút tlačidla pre uloženie dát v rámci serializácie
+     */
+    private Button save = new Button("Save");
+
+    private Button show_graph = new Button("Show graph");
+
+
+
+
+
 
     /**
      * konštruktor triedy GUI_Admin
@@ -148,17 +164,16 @@ public class GUI_Admin {
         category_add.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
         add_film.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
-        /*remove.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
-        title_remove.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
-        category_remove.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
-        remove_film.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
-*/
+
         add_star_to_winner.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
         title_star.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
         category_star.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: #424141; ");
         add_star.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
+        load.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
+        save.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
         logout.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
+        show_graph.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
         users_scroll.setPrefHeight(500);
         users_scroll.setPrefWidth(400);
@@ -207,7 +222,7 @@ public class GUI_Admin {
 
         VBox right_part = new VBox(20);
         right_part.setAlignment(Pos.TOP_CENTER);
-        right_part.getChildren().addAll(add_star_to_winner,star_box, add_star);
+        right_part.getChildren().addAll(add_star_to_winner,star_box, add_star,new Region(),new Region(), load, save, new Region(), new Region(), show_graph);
         pane.setRight(right_part);
 
         HBox all = new HBox(50);
@@ -268,6 +283,21 @@ public class GUI_Admin {
      */
     public Button get_user_add_star() {return add_star;}
 
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre načítanie dát v rámci serializácie
+     * @return referencia na tlačidlo pre načítanie dát v rámci serializácie
+     */
+    public Button get_load(){return load;}
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre uloženie dát v rámci serializácie
+     * @return referencia na tlačidlo pre uloženie dát v rámci serializácie
+     */
+    public Button get_save(){return save;}
+
+    public Button get_graph(){return show_graph;}
+
+
 
     /**
      * metóda (getter) pre získanie názvu filmu na pridanie
@@ -300,12 +330,14 @@ public class GUI_Admin {
      */
     public void addButtonListener(EventHandler<ActionEvent> handler){
         add_film.setOnAction(handler);
-        //remove_film.setOnAction(handler);
         add_star.setOnAction(handler);
         logout.setOnAction(handler);
         show_users.setOnAction(handler);
         show_results.setOnAction(handler);
         show_films.setOnAction(handler);
+        load.setOnAction(handler);
+        save.setOnAction(handler);
+        show_graph.setOnAction(handler);
     }
 
     /**

@@ -13,6 +13,9 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
+/**
+ * Trieda pohľadu pre kritika
+ */
 public class GUI_Critic {
     /**
      * atribút stagu pre zobrazenie pohľadu

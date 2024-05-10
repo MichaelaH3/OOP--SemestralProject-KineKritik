@@ -1,4 +1,4 @@
-package VOTING;
+package OTHER;
 
 import javafx.scene.control.Alert;
 

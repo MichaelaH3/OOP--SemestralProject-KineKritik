@@ -1,11 +1,14 @@
 package CATEGORY;
 
+import OTHER.Serialisation;
+
+import java.io.Serializable;
 import java.util.Random;
 
 /**
- * Abstraktná trieda Film predstavuje film a implementuje rozhranie Votes.
+ * Abstraktná trieda Film predstavuje film a implementuje rozhranie Votes a Serializable kvôli serializácii
  */
-public abstract class Film implements Votes{
+public abstract class Film implements Votes, Serializable {
 
     /**
      * názov filmu
@@ -25,17 +28,29 @@ public abstract class Film implements Votes{
     private Star star;
 
     /**
-     * kvalita grafiky/zvuku/hereckého výkonu
+     * kvalita grafiky
      */
     private int graphics_quality;
+    /**
+     * kvalita zvuku
+     */
     private int sound_quality;
+    /**
+     * kvalita hereckého výkonu
+     */
     private int acting_quality;
 
     /**
-     * primerné hodnotenie grafiky/zvuku/hereckého výkonu
+     * primerné hodnotenie grafiky
      */
     private double graphics_rating = 0;
+    /**
+     * primerné hodnotenie zvuku
+     */
     private double sound_rating = 0;
+    /**
+     * primerné hodnotenie hereckého výkonu
+     */
     private double acting_rating = 0;
 
     /**
@@ -51,7 +66,7 @@ public abstract class Film implements Votes{
 
     /**
      * metoda (setter) pridáva hviezdu filmu
-     * @param star
+     * @param star - hviezda na pridanie
      */
     public void add_Star(Star star) {
         this.star = star;
@@ -124,7 +139,7 @@ public abstract class Film implements Votes{
 
     /**
      * metóda (setter) určí grafické hodnotenie filmu
-     * @param graphics_rating
+     * @param graphics_rating - grafické hodnotenie
      */
     public void set_graphics_rating(double graphics_rating) {
         this.graphics_rating = graphics_rating;
@@ -140,7 +155,7 @@ public abstract class Film implements Votes{
 
     /**
      * metóda (setter) určí zvukové hodnotenie filmu
-     * @param sound_rating
+     * @param sound_rating - zvukové hodnotenie
      */
     public void set_sound_rating(double sound_rating) {
         this.sound_rating = sound_rating;
@@ -156,7 +171,7 @@ public abstract class Film implements Votes{
 
     /**
      * metóda (setter) určí herecké hodnotenie filmu
-     * @param acting_rating
+     * @param acting_rating - herecké hodnotenie
      */
     public void set_acting_rating(double acting_rating) {
         this.acting_rating = acting_rating;

@@ -52,7 +52,7 @@ public class AverageUser implements User{
 
     /**
      * metóda (setter) nastaví ID používateľa
-     * @param id
+     * @param id - id používateľa
      */
     public void add_ID(int id){
         this.ID = id;
@@ -66,7 +66,7 @@ public class AverageUser implements User{
 
     /**
      * metóda (setter) nastaví používateľské meno
-     * @param username
+     * @param username - používateľské meno
      */
     public void set_username(String username){this.username = username;}
 

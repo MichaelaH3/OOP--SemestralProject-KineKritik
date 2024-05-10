@@ -76,7 +76,7 @@ public class GUI_login {
 
     /**
      * metóda (getter) pre získanie referencie na tlačidlo pre prihlásenie ako admin
-     * @return
+     * @return referencia na tlačidlo pre prihlásenie ako admin
      */
     public Button get_admin_log_button() {
         return adminButton;
@@ -84,7 +84,7 @@ public class GUI_login {
 
     /**
      * metóda (getter) pre získanie referencie na tlačidlo pre prihlásenie ako užívateľ
-     * @return
+     * @return referencia na tlačidlo pre prihlásenie ako užívateľ
      */
     public Button get_user_log_button() {
         return userButton;

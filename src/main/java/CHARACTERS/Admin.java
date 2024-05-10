@@ -61,25 +61,55 @@ public class Admin {
      * @param actions - zoznam/pole akčných filmov
      * @param animated - zoznam/pole animovaných filmov
      */
-    public void add_new_Film(String title, String category, Comedy[] comedies, Action[] actions, AnimatedFilm[] animated) {
+    public void add_new_Film(String title, String category, Comedy[] comedies, Action[] actions, AnimatedFilm[] animated,Comedy[] comedies_S, Action[] actions_S, AnimatedFilm[] animated_S) {
         if (category.equalsIgnoreCase("comedy")) {
             Comedy newComedy = new Comedy();
             newComedy.add_title(title);
             comedies = Arrays.copyOf(comedies, comedies.length + 1);
             comedies[comedies.length - 1] = newComedy;
             kineKritik.setComedies(comedies);
+
+            if (comedies_S == null) {
+                comedies_S = new Comedy[1];
+                comedies_S[0] = newComedy;
+            } else {
+                Comedy[] temp_c = Arrays.copyOf(comedies_S, comedies_S.length + 1);
+                temp_c[temp_c.length - 1] = newComedy;
+                comedies_S = temp_c;
+            }
+            kineKritik.setComedies_S(comedies_S);
+
         } else if (category.equalsIgnoreCase("action")) {
             Action newAction = new Action();
             newAction.add_title(title);
             actions = Arrays.copyOf(actions, actions.length + 1);
             actions[actions.length - 1] = newAction;
             kineKritik.setActions(actions);
+            if (actions_S == null) {
+                actions_S = new Action[1];
+                actions_S[0] = newAction;
+            } else {
+                Action[] temp_c = Arrays.copyOf(actions_S, actions_S.length + 1);
+                temp_c[temp_c.length - 1] = newAction;
+                actions_S = temp_c;
+            }
+            kineKritik.setActions_S(actions_S);
+
         } else if (category.equalsIgnoreCase("animated")) {
             AnimatedFilm newAnimatedFilm = new AnimatedFilm();
             newAnimatedFilm.add_title(title);
             animated = Arrays.copyOf(animated, animated.length + 1);
             animated[animated.length - 1] = newAnimatedFilm;
             kineKritik.setAnimatedFilms(animated);
+            if (animated_S == null) {
+                animated_S = new AnimatedFilm[1];
+                animated_S[0] = newAnimatedFilm;
+            } else {
+                AnimatedFilm[] temp_c = Arrays.copyOf(animated_S, animated_S.length + 1);
+                temp_c[temp_c.length - 1] = newAnimatedFilm;
+                animated_S = temp_c;
+            }
+            kineKritik.setAnimatedFilms_S(animated_S);
         }
     }
 

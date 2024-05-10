@@ -24,30 +24,51 @@ public class Controller implements EventHandler<ActionEvent> {
 
 
     /**
-     * atribúty všetkých view aplikácie
+     * atribút pre view úvodnej strany
      */
 
     private Gui_1 view_1;
+    /**
+     * atribút pre view prihlásenia
+     */
     private GUI_login view_login;
+    /**
+     * atribút pre view prihlásenia admina
+     */
     private GUI_login_admin view_login_admin;
+    /**
+     * atribút pre view prihlásenia používateľa
+     */
     private GUI_login_user view_login_user;
+    /**
+     * atribút pre view používateľa
+     */
     private GUI_User view_user;
+    /**
+     * atribút pre view kritika
+     */
     private GUI_Critic view_critic;
+    /**
+     * atribút pre view admina
+     */
     private GUI_Admin view_admin;
+
+    private GUI_graphs view_graphs;
+
 
 
     /**
      * konštruktor triedy controller s referenciami na objekt modelu a objekty view
-     * @param model
-     * @param view_1
-     * @param view_login
-     * @param view_login_admin
-     * @param view_login_user
-     * @param view_user
-     * @param view_critic
-     * @param view_admin
+     * @param model - trieda KineKritik
+     * @param view_1 - pohľad 1
+     * @param view_login - pohľad pre prihlásenie
+     * @param view_login_admin - pohľad pre prihlásenie admina
+     * @param view_login_user - pohľad pre prihlásenie používateľa
+     * @param view_user - pohľad pre používateľa
+     * @param view_critic - pohľad pre kritika
+     * @param view_admin - pohľad pre admina
      */
-    public Controller(KineKritik model, Gui_1 view_1, GUI_login view_login, GUI_login_admin view_login_admin, GUI_login_user view_login_user, GUI_User view_user,GUI_Critic view_critic, GUI_Admin view_admin){
+    public Controller(KineKritik model, Gui_1 view_1, GUI_login view_login, GUI_login_admin view_login_admin, GUI_login_user view_login_user, GUI_User view_user,GUI_Critic view_critic, GUI_Admin view_admin, GUI_graphs view_graphs){
         this.model = model;
         this.view_1 = view_1;
         this.view_login = view_login;
@@ -56,6 +77,7 @@ public class Controller implements EventHandler<ActionEvent> {
         this.view_user = view_user;
         this.view_critic = view_critic;
         this.view_admin = view_admin;
+        this.view_graphs = view_graphs;
     }
 
     /**
@@ -161,12 +183,16 @@ public class Controller implements EventHandler<ActionEvent> {
             model.add_S(view_admin.get_add_star_title(), view_admin.get_add_star_category());
             view_admin.clear_star();
         }
+        else if(event.getSource() == view_admin.get_load()){
+            model.loading();
+        }
+        else if(event.getSource() == view_admin.get_save()){
+            model.saving();
+        }
+        else if(event.getSource() == view_admin.get_graph()){
+            view_graphs.show();
+        }
 
-        /*else if(event.getSource() == view_admin.get_user_remove_film()){
-            model.remove(view_admin.get_remove_film_title(), view_admin.get_remove_film_category());
-            System.out.println(view_admin.get_remove_film_title()+ view_admin.get_remove_film_category());
-            view_admin.clear_remove();
-        }*/
 
 
         else if(event.getSource() == view_user.get_user_log_out()){
@@ -195,7 +221,6 @@ public class Controller implements EventHandler<ActionEvent> {
             view_login_admin.clear();
             view_admin.close();
         }
-
 
 
     }

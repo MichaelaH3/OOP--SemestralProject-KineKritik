@@ -226,7 +226,7 @@ public class GUI_User {
 
     /**
      * metóda (getter) pre získanie referencie na tlačidlo pre odoslanie hlasu
-     * @return
+     * @return referencia na tlačidlo pre odoslanie hlasu
      */
     public Button get_user_send() {
         return send_vote;

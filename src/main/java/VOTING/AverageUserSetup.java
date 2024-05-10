@@ -4,6 +4,9 @@ import CHARACTERS.*;
 
 import java.util.Random;
 
+/**
+ * trieda sa nepoužíva
+ */
 public class AverageUserSetup implements First_game{
     Random random = new Random();
 

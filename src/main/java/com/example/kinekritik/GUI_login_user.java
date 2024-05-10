@@ -89,7 +89,7 @@ public class GUI_login_user {
 
     /**
      * metóda (getter) pre získanie referencie na tlačidlo pre prihlásenie používateľa
-     * @return
+     * @return referencia na tlačidlo pre prihlásenie používateľa
      */
     public Button get_user_log_in() {
         return login;
@@ -97,7 +97,7 @@ public class GUI_login_user {
 
     /**
      * metóda (getter), ktorá vráti ID používateľa
-     * @return IDa
+     * @return ID
      */
     public String getID() {return ID.getText();}
 

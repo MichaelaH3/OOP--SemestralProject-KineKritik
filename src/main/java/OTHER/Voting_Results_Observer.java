@@ -1,4 +1,4 @@
-package VOTING;
+package OTHER;
 
 import CATEGORY.Film;
 
@@ -18,7 +18,7 @@ public class Voting_Results_Observer <T extends Film> implements Voting_Observer
     /**
      * metóda aktualizuje priebeh hlasovania pre zadaný film
      * ak film ešte nie je v zozname víťazov alebo má viac hlasov ako existujúci víťaz, aktualizuje zoznam víťazov
-     * @param film
+     * @param film - film s ktorým pracuje
      */
     public void update_Votes(T film) {
         Class<? extends T> category = (Class<? extends T>) film.getClass();

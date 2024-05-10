@@ -2,50 +2,101 @@ package VOTING;
 
 import CATEGORY.*;
 import CHARACTERS.*;
+import OTHER.Error;
+import OTHER.Serialisation;
+import OTHER.Voting_Results_Observer;
 
+import java.io.Serializable;
+import java.util.Arrays;
 import java.util.Random;
 
-public class KineKritik {
+/**
+ * Trieda predstavuje main resp. model aplikácie
+ */
+public class KineKritik implements Serializable {
 
     /**
      * pole používateľov
      */
-    private AverageUser[] average_user;
+   transient private AverageUser[] average_user;
 
     /**
      * pole komédií
      */
-    private Comedy[] comedies;
+    transient private Comedy[] comedies;
 
     /**
      * pole akčných filmov
      */
-    private Action[] actions;
+    transient private Action[] actions;
 
     /**
      * pole animovaných filmov
      */
-    private AnimatedFilm[] animatedFilms;
+    transient private AnimatedFilm[] animatedFilms;
 
     /**
      * atribút admina
      */
-    private Admin admin;
+    transient private Admin admin;
 
     /**
-     * atribúty počtu používateľov a filmov každej kategórie
+     * atribút počtu bežných používateľov
      */
-    private int n_average_users;
-    private int n_film_lovers;
-    private int n_film_critics;
-    private int n_comedies;
-    private int n_actions;
-    private int n_animated;
+    transient private int n_average_users;
+    /**
+     * atribút počtu filmových nadšencov
+     */
+    transient private int n_film_lovers;
+    /**
+     * atribút počtu filmových kritikov
+     */
+    transient private int n_film_critics;
+    /**
+     * atribút počtu komédií
+     */
+    transient private int n_comedies;
+    /**
+     * atribút počtu akčných filmov
+     */
+    transient private int n_actions;
+    /**
+     * atribút počtu animovaných filmov
+     */
+    transient private int n_animated;
 
     /**
      * observer pre víťaza
      */
-    private Voting_Results_Observer<Film> votingObserver;
+    transient private Voting_Results_Observer<Film> votingObserver;
+
+    /**
+     * pole novopridaných komédií
+     */
+    private Comedy[] comedies_S;
+    /**
+     * pole novopridaných akčných filmov
+     */
+    private Action[] actions_S;
+    /**
+     * pole novopridaných animovaných filmov
+     */
+    private AnimatedFilm[] animatedFilms_S;
+
+    /**
+     * atribút počtu novopridaných komédií
+     */
+    private int n_comedies_S;
+    /**
+     * atribút počtu novopridaných akčných filmov
+     */
+    private int n_actions_S;
+    /**
+     * atribút počtu novopridaných animovaných filmov
+     */
+    private int n_animated_S;
+
+
 
     /**
      * konštruktor pre triedu KineKritik, ktorý inicializuje observera pre víťaza
@@ -106,6 +157,75 @@ public class KineKritik {
     }
 
     /**
+     * metóda (setter) nastaví pole novopridaných komédií
+     * @param comedies_S - pole novopridaných komédií
+     */
+    public void setComedies_S(Comedy[] comedies_S) {
+        this.comedies_S = comedies_S;
+        n_comedies_S++;
+    }
+
+    /**
+     * metóda (setter) nastaví pole novopridaných akčných filmov
+     * @param actions_S - pole novopridaných akčných filmov
+     */
+    public void setActions_S(Action[] actions_S) {
+        this.actions_S = actions_S;
+        n_actions_S++;
+    }
+
+    /**
+     * metóda (setter) nastaví pole novopridaných animovaných filmov
+     * @param animatedFilms_S - pole novopridaných animovaných filmov
+     */
+    public void setAnimatedFilms_S(AnimatedFilm[] animatedFilms_S) {
+        this.animatedFilms_S = animatedFilms_S;
+        n_animated_S++;
+    }
+
+    /**
+     * metóda (getter) vráti počet novopridaných komédií
+     * @return počet novopridaných komédií
+     */
+    public int get_n_comedies_S(){return n_comedies_S;}
+
+    /**
+     * metóda (getter) vráti počet novopridaných akčných filmov
+     * @return počet novopridaných akčných filmov
+     */
+    public int get_n_actions_S(){return n_actions_S;}
+
+    /**
+     * metóda (getter) vráti počet novopridaných animovaných filmov
+     * @return počet novopridaných animovaných filmov
+     */
+    public int get_n_animated_S(){return n_animated_S;}
+
+    /**
+     * metóda (getter) vráti pole novopridaných komédií
+     * @return pole novopridaných komédií
+     */
+    public Comedy[] get_Comedies_S() {
+        return comedies_S;
+    }
+
+    /**
+     * metóda (getter) vráti pole novopridaných akčných filmov
+     * @return pole novopridaných akčných filmov
+     */
+    public Action[] get_Actions_S() {
+        return actions_S;
+    }
+
+    /**
+     * metóda (getter) vráti pole novopridaných animovaných filmov
+     * @return  pole novopridaných animovaných filmov
+     */
+    public AnimatedFilm[] get_AnimatedFilms_S() {
+        return animatedFilms_S;
+    }
+
+    /**
      * metóda (getter) vráti počet bežných používateľov
      * @return počet bežných používateľov
      */
@@ -153,6 +273,9 @@ public class KineKritik {
         return n_animated;
     }
 
+    /**
+     * atribút pre náhodné generovanie
+     */
     Random random = new Random();
 
     /**
@@ -204,22 +327,6 @@ public class KineKritik {
 
     }
 
-
-
-    /*public String vypisujem(int n_average_users, int n_film_lovers){
-        int sum = n_average_users + n_film_lovers;
-        String vypis = "";
-
-        for(int i = 0; i< n_average_users; i++){
-            vypis = vypis + average_user[i].get_weight() + "\n";
-        }
-
-        for (int i = n_average_users; i<sum; i++){
-            vypis = vypis + average_user[i].get_weight() + "\n";
-        }
-
-        return vypis;
-    }*/
 
     /**
      * metóda zabezpečuje prvotné hlasovanie náhodne vytvorených používateľov za náhodne vybrané filmy vo všetkých kategóriách
@@ -275,16 +382,6 @@ public class KineKritik {
     public String print_after_voting_comedies(int n_comedies) {
         String output = "";
 
-        /*for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
-            int index_of_voting = random.nextInt(5);
-            //average_user[i].vote(comedies[index_of_voting]);
-            average_user[i].vote_with_tickets(comedies[index_of_voting]);
-            if(average_user[i] instanceof FilmCritic) {
-                int individual_rate = random.nextInt(5);
-                ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
-                ((FilmCritic) average_user[i]).rateFilm(comedies[index_of_voting]);
-            }
-        }*/
 
         for (int i = 0; i < n_comedies; i++) {
             output += "Number of votes for " + comedies[i].get_title() + " = " + comedies[i].get_number_of_votes() + "\n";
@@ -307,16 +404,6 @@ public class KineKritik {
     public String print_after_voting_actions(int n_actions) {
         String output = "";
 
-       /* for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
-            int index_of_voting = random.nextInt(5);
-           //average_user[i].vote(actions[random.nextInt(5)]);
-            average_user[i].vote_with_tickets(actions[random.nextInt(5)]);
-            if(average_user[i] instanceof FilmCritic) {
-                int individual_rate = random.nextInt(5);
-                ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
-                ((FilmCritic) average_user[i]).rateFilm(actions[index_of_voting]);
-            }
-        }*/
 
         for (int i = 0; i < n_actions; i++) {
             output += "Number of votes for " + actions[i].get_title() + " = " + actions[i].get_number_of_votes() + "\n";
@@ -338,16 +425,7 @@ public class KineKritik {
      */
     public String print_after_voting_animated(int n_animated) {
         String output = "";
-        /*for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
-            int index_of_voting = random.nextInt(5);
-            //average_user[i].vote(animatedFilms[random.nextInt(5)]);
-            average_user[i].vote_with_tickets(animatedFilms[random.nextInt(5)]);
-            if(average_user[i] instanceof FilmCritic) {
-                int individual_rate = random.nextInt(5);
-                ((FilmCritic) average_user[i]).set_individual_rate(individual_rate);
-                ((FilmCritic) average_user[i]).rateFilm(animatedFilms[index_of_voting]);
-            }
-        }*/
+
 
         for (int i = 0; i < n_animated; i++) {
             output += "Number of votes for " + animatedFilms[i].get_title() + " = " + animatedFilms[i].get_number_of_votes() + "\n";
@@ -400,32 +478,11 @@ public class KineKritik {
         }
 
         output = "The winner in category Comedy: " + comedies[index_comedies].get_title() + "\n" + "The winner in category Action: " + actions[index_actions].get_title() + "\n" + "The winner in category AnimatedFilm: " + animatedFilms[index_animated].get_title() + "\n";
-        /*if (max_comedies > max_animated && max_comedies > max_actions) {
-            output += "The best film of all: " + comedies[index_comedies].get_title();
-        } else if (max_comedies < max_animated && max_animated > max_actions) {
-            output += "The best film of all: " + animatedFilms[index_animated].get_title();
-        } else if (max_comedies < max_actions && max_actions > max_animated) {
-            output += "The best film of all: " + actions[index_actions].get_title();
-        }*/
+
         output += votingObserver.display_Winner();
         return output;
     }
 
-    /*public String print_Voters(int n_average_users, int n_film_lovers, int n_film_critics) {
-        String output = "";
-        for (int i = 0; i < n_average_users + n_film_lovers + n_film_critics; i++) {
-            int ID = average_user[i].get_ID();
-            if (ID >= 0 && ID <= 8000) {
-                output += "User - Average:   " + ID + "\n";
-            } else if (ID > 8000 && ID <= 10000) {
-                output += "User - Film Lover:   " + ID + "\n";
-            } else if (ID > 10000 && ID <= 13000) {
-                FilmCritic critic = (FilmCritic) average_user[i];
-                output += "User - Film Critic (" + critic.get_type() + "):  " + ID + "\n";
-            }
-        }
-        return output;
-    }*/
 
 
     /**
@@ -454,29 +511,7 @@ public class KineKritik {
         return output;
     }
 
-   /* public String print_Comedies() {
-        String output = "______________Comedies:_______________ \n";
-        for (int i = 0; i < n_comedies; i++) {
-            output += (i+1)+". " +comedies[i].get_title() + "\n";
-        }
-        return output;
-    }
 
-    public String print_Actions() {
-        String output = "______________Actions:_______________\n";
-        for (int i = 0; i < n_actions; i++) {
-            output += (i+1) + ". " + actions[i].get_title() + "\n";
-        }
-        return output;
-    }
-
-    public String print_AnimatedFilms() {
-        String output = "______________Animated:_______________\n";
-        for (int i = 0; i < n_animated; i++) {
-            output += (i+1)+". "+ animatedFilms[i].get_title() + "\n";
-        }
-        return output;
-    }*/
 
 
     /**
@@ -594,9 +629,9 @@ public class KineKritik {
 
     /**
      * metóda umožňuje prihlásenému používateľovi hlasovať za film v každej kategórii a zároveň informuje observera aby  aktualizoval hlasy v jednotlivých kategóriách filmov
-     * @param comedy_number
-     * @param action_number
-     * @param animated_number
+     * @param comedy_number - číslo komédie, ktorej posiela hlas
+     * @param action_number - číslo akčného filmu, ktorému posiela hlas
+     * @param animated_number - číslo animovaného filmu, ktorému posiela hlas
      */
     public void vote_as_logged_in(int comedy_number, int action_number, int animated_number){
         average_user[average_user.length-1].vote_with_tickets(comedies[comedy_number-1]);
@@ -613,12 +648,12 @@ public class KineKritik {
     /**
      * metóda umožňuje prihlásenému používateľovi typu filmový kritik hlasovať za film v každej kategórii a zároveň dané filmy aj hodnotiť
      * metóda tiež informuje observera aby aktualizoval hlasy v jednotlivých kategóriách filmov
-     * @param comedy_number
-     * @param comedy_rate
-     * @param action_number
-     * @param action_rate
-     * @param animated_number
-     * @param animated_rate
+     * @param comedy_number - číslo komédie, ktorej posiela hlas
+     * @param comedy_rate  - hodnotenie pre komédiu
+     * @param action_number - číslo akčného filmu, ktorému posiela hlas
+     * @param action_rate - hodnotenie pre akčný film
+     * @param animated_number - číslo animovaného filmu, ktorému posiela hlas
+     * @param animated_rate - hodnotenie pre animovaný film
      */
     public void vote_rate_as_logged_in(int comedy_number, int comedy_rate, int action_number, int action_rate, int animated_number, int animated_rate){
         ((FilmCritic) average_user[average_user.length-1]).set_individual_rate(comedy_rate);
@@ -646,7 +681,7 @@ public class KineKritik {
      * @param category - kategória filmu na pridanie
      */
     public void add(String title, String category){
-        admin.add_new_Film(title, category, comedies,actions,animatedFilms);
+        admin.add_new_Film(title, category, comedies,actions,animatedFilms, comedies_S, actions_S, animatedFilms_S);
     }
 
 
@@ -718,6 +753,58 @@ public class KineKritik {
             e.show_Allert();
         }
         return ret;
+    }
+
+    /**
+     * metóda pre ukladanie aktuálneho stavu triedy KineKritik do súboru pomocou triedy Serialisation
+     */
+    public void saving(){
+        Serialisation serialisation = new Serialisation();
+        serialisation.save(this);
+
+    }
+
+    /**
+     * metóda pre načítanie uloženého stavu triedy KineKritik zo súboru pomocou triedy Serialisation
+     */
+    public void loading(){
+        Serialisation serialisation = new Serialisation();
+        KineKritik saved = serialisation.load();
+
+
+
+        if(saved.comedies_S != null){
+            Comedy[] temp_c = new Comedy[n_comedies + saved.get_n_comedies_S()];
+            System.arraycopy(comedies, 0,temp_c,0,n_comedies);
+            for(int i =0; i<saved.get_n_comedies_S(); i++) {
+                temp_c[n_comedies + i] = saved.get_Comedies_S()[i];
+            }
+            comedies= temp_c;
+        }
+
+        if(saved.actions_S != null){
+            Action[] temp_c = new Action[n_actions + saved.get_n_actions_S()];
+            System.arraycopy(actions, 0,temp_c,0,n_actions);
+            for(int i =0; i<saved.get_n_actions_S(); i++) {
+                temp_c[n_actions + i] = saved.get_Actions_S()[i];
+            }
+            actions= temp_c;
+        }
+
+        if(saved.animatedFilms_S != null){
+            AnimatedFilm[] temp_c = new AnimatedFilm[n_animated + saved.get_n_animated_S()];
+            System.arraycopy(animatedFilms, 0,temp_c,0,n_animated);
+            for(int i =0; i<saved.get_n_animated_S(); i++) {
+                temp_c[n_animated + i] = saved.get_AnimatedFilms_S()[i];
+            }
+            animatedFilms= temp_c;
+        }
+
+
+
+        this.n_comedies += saved.get_n_comedies_S();
+        this.n_actions += saved.get_n_actions_S();
+        this.n_animated += saved.get_n_animated_S();
     }
 
 }

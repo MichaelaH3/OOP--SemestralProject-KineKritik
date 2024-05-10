@@ -1,9 +1,11 @@
 package CATEGORY;
 
+import java.io.Serializable;
+
 /**
  * Trieda Action predstavuje akčný film, je odvodená od triedy Film a implementuje rozhranie Votes
  */
-public class Action extends Film implements Votes{
+public class Action extends Film implements Votes, Serializable {
 
     /**
      * metóda pridáva názov filmu, pričom prekonáva metódu triedy film tým že pridá k názvu aj názov kategórie filmu

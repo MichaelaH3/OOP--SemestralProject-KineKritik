@@ -8,7 +8,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 
-
+/**
+ * trieda sa nepoužíva
+ */
 public class GUI_Graphics extends Application {
     /*@Override
     public void start(Stage stage) throws IOException {

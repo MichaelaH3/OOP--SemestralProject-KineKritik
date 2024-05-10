@@ -1,9 +1,11 @@
 package CATEGORY;
 
+import java.io.Serializable;
+
 /**
  * Trieda Comedy predstavuje komédiu, je odvodená od triedy Film a implementuje rozhranie Votes
  */
-public class Comedy extends Film implements Votes {
+public class Comedy extends Film implements Votes, Serializable {
     /**
      * metóda pridáva názov filmu, pričom prekonáva metódu triedy film tým že pridá k názvu aj názov kategórie filmu
      * @param title názov filmu na pridanie

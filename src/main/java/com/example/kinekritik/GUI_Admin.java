@@ -16,48 +16,116 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
+/**
+ * Trieda GUI_Admin predstavuje pohľad pre Admina
+ */
 public class GUI_Admin {
+    /**
+     * atribút stagu pre zobrazenie pohľadu
+     */
     private Stage stage = new Stage();
+    /**
+     * atribút panelu
+     */
     private BorderPane pane = new BorderPane();
-
+    /**
+     * atribút nadpisu pre výsledok
+     */
     private Label results = new Label("RESULTS");
+    /**
+     * atritút textového poľa pre zobrazenie výsledkov
+     */
     private TextArea results_scroll = new TextArea();
+    /**
+     * atribút tlačidla pre zobrazenie výsledkov
+     */
     private Button show_results = new Button("Show results");
 
+    /**
+     * atribút nadpisu pre používateľov
+     */
     private Label users = new Label("Users");
+    /**
+     * atritút textového poľa pre zobrazenie používateľov
+     */
     private TextArea users_scroll = new TextArea();
+    /**
+     * atribút tlačidla pre zobrazenie používateľov
+     */
     private Button show_users = new Button("Show users");
 
+    /**
+     * atribút nadpisu pre pridanie filmu
+     */
     private Label add = new Label("Add Film");
+    /**
+     * atribút nadpisu pre miesto zadania nadpisu filmu na pridanie
+     */
     private Label title_add = new Label("Title:");
+    /**
+     * atribút nadpisu pre miesto zadania kategórie filmu na pridanie
+     */
     private Label category_add = new Label("Category:");
+    /**
+     * atritút textového poľa pre zadanie nadpisu filmu na pidanie
+     */
     private TextField TITLE_add = new TextField();
+    /**
+     * atritút textového poľa pre zadanie kategórie filmu na pidanie
+     */
     private TextField CATEGORY_add = new TextField();
+    /**
+     * atribút tlačidla pre pridanie nového filmu
+     */
     private Button add_film = new Button("Add");
 
+    /**
+     * atribút nadpisu pre zobrazenie zoznamov filmov
+     */
     private Label films = new Label("Lists of films:");
+    /**
+     * atribút textového poľa pre zobrazenie zoznamov filmov
+     */
     private TextArea films_scroll = new TextArea();
+    /**
+     * atribút tlačidla pre zobrazenie zoznamov filmov
+     */
     private Button show_films = new Button("Show");
 
-    /*private Label remove = new Label("Remove Film");
-    private Label title_remove = new Label("Title:");
-    private Label category_remove = new Label("Category:");
-    private TextField TITLE_remove = new TextField();
-    private TextField CATEGORY_remove = new TextField();
-    private Button remove_film = new Button("Remove");
-*/
+    /**
+     * atribút nadpisu pre pridanie hviezdy filmu
+     */
     private Label add_star_to_winner = new Label("Add star to winner");
+    /**
+     * atribút nadpisu pre miesto zadania nadpisu filmu na pridanie hviezdy
+     */
     private Label title_star = new Label("Title:");
+    /**
+     * atribút nadpisu pre miesto zadania kategórie filmu na pridanie hviezdy
+     */
     private Label category_star = new Label("Category:");
+    /**
+     * atritút textového poľa pre zadanie nadpisu filmu na pidanie hviezdy
+     */
     private TextField TITLE_star = new TextField();
+    /**
+     * atritút textového poľa pre zadanie kategórie filmu na pidanie hviezdy
+     */
     private TextField CATEGORY_star = new TextField();
+    /**
+     * atribút tlačidla pre pridanie hviezdy k filmu
+     */
     private Button add_star = new Button("Add star");
 
-
+    /**
+     * atribút tlačidla pre odhlásenie admina
+     */
     private Button logout = new Button("Log out");
 
 
-
+    /**
+     * konštruktor triedy GUI_Admin
+     */
     public GUI_Admin(){
         stage.setTitle("Admin panel");
 
@@ -114,19 +182,7 @@ public class GUI_Admin {
         HBox add_box = new HBox(10);
         add_box.setAlignment(Pos.TOP_CENTER);
         add_box.getChildren().addAll(add_labelsBox, add_fieldsBox);
-/*
-        VBox remove_labelsBox = new VBox(10);
-        remove_labelsBox.setAlignment(Pos.CENTER_LEFT);
-        remove_labelsBox.getChildren().addAll(title_remove, category_remove);
 
-        VBox remove_fieldsBox = new VBox(10);
-        remove_fieldsBox.setAlignment(Pos.CENTER_RIGHT);
-        remove_fieldsBox.getChildren().addAll(TITLE_remove, CATEGORY_remove);
-
-        HBox remove_box = new HBox(10);
-        remove_box.setAlignment(Pos.TOP_CENTER);
-        remove_box.getChildren().addAll(remove_labelsBox, remove_fieldsBox);
-*/
         VBox star_labelsBox = new VBox(10);
         star_labelsBox.setAlignment(Pos.CENTER_LEFT);
         star_labelsBox.getChildren().addAll(title_star, category_star);
@@ -158,9 +214,6 @@ public class GUI_Admin {
         all.setAlignment(Pos.CENTER);
         all.getChildren().addAll(left_part, middle_part, right_part);
 
-
-
-
         pane.setBottom(logout);
         BorderPane.setAlignment(logout, Pos.CENTER_RIGHT);
 
@@ -170,45 +223,81 @@ public class GUI_Admin {
         stage.setScene(scene);
     }
 
-    /*public void show_winners(String list){
-        //lists_scroll.clear();
-        results_scroll.appendText(list);
-    }
 
-    public void show_voters(String list){
-        //lists_scroll.clear();
-        users_scroll.appendText(list);
-    }*/
-
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre odhlásenie admina
+     * @return tlačidlo pre odhlásenie admina
+     */
     public Button get_user_log_out() {
         return logout;
     }
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre zobrazenie výsledkov
+     * @return tlačidlo pre zobrazenie výsledkov
+     */
     public Button get_user_winners() {
         return show_results;
     }
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre zobrazenie používateľov
+     * @return tlačidlo pre zobrazenie používateľov
+     */
     public Button get_user_voters() {
         return show_users;
     }
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre zobrazenie zoznamov filmov
+     * @return tlačidlo pre zobrazenie zoznamov filmov
+     */
     public Button get_user_films() {
         return show_films;
     }
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre pridanie nového filmu do zoznamu
+     * @return tlačidlo pre pridanie nového filmu do zoznamu
+     */
     public Button get_user_add_film() {return add_film;}
-    //public Button get_user_remove_film() {return remove_film;}
+
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre pridanie hviezdy ku konkrétnemu filmu
+     * @return tlačidlo pre pridanie hviezdy ku konkrétnemu filmu
+     */
     public Button get_user_add_star() {return add_star;}
 
 
-
-
+    /**
+     * metóda (getter) pre získanie názvu filmu na pridanie
+     * @return názov filmu
+     */
     public String get_add_film_title() {return TITLE_add.getText();}
-    //public String get_remove_film_title() {return TITLE_remove.getText();}
+
+    /**
+     * metóda (getter) pre získanie názvu filmu na pridanie hviezdy
+     * @return názov filmu
+     */
     public String get_add_star_title() {return TITLE_star.getText();}
+
+    /**
+     * metóda (getter) pre získanie katégórie filmu na pridanie
+     * @return kategória filmu
+     */
     public String get_add_film_category() {return CATEGORY_add.getText();}
-    //public String get_remove_film_category() {return CATEGORY_remove.getText();}
+
+    /**
+     * metóda (getter) pre získanie kategórie filmu na pridanie hviezdy
+     * @return kategória
+     */
     public String get_add_star_category() {return CATEGORY_star.getText();}
 
 
-
-
+    /**
+     * metóda pre pridanie poslúchača udalostí tlačidiel
+     * @param handler
+     */
     public void addButtonListener(EventHandler<ActionEvent> handler){
         add_film.setOnAction(handler);
         //remove_film.setOnAction(handler);
@@ -218,63 +307,96 @@ public class GUI_Admin {
         show_results.setOnAction(handler);
         show_films.setOnAction(handler);
     }
+
+    /**
+     * metóda pre vyčistenie pohľadu admina
+     */
     public void clear() {
         users_scroll.clear();
         results_scroll.clear();
         films_scroll.clear();
         TITLE_add.clear();
         CATEGORY_add.clear();
-       // TITLE_remove.clear();
-        //CATEGORY_remove.clear();
         TITLE_star.clear();
         CATEGORY_star.clear();
         users_scroll.clear();
         results_scroll.clear();
     }
+
+    /**
+     * metóda pre vyčistenie zoznamu používateľov
+     */
     public void clear_users(){
         users_scroll.clear();
     }
+
+    /**
+     * metóda pre vyčistenie výsledkov
+     */
     public void clear_winners(){
         results_scroll.clear();
     }
+
+    /**
+     * metóda pre vyčistenie zoznamu filmov
+     */
     public void clear_films(){
         films_scroll.clear();
     }
+
+    /**
+     * metóda pre vyčistenie textových políčok na pridanie filmu do zoznamu
+     */
     public void clear_add(){
         TITLE_add.clear();
         CATEGORY_add.clear();
     }
+
+    /**
+     * metóda pre vyčistenie textových políčok na pridanie hviezdy k filmu
+     */
     public void clear_star(){
         TITLE_star.clear();
         CATEGORY_star.clear();
     }
-    /*public void clear_remove(){
-        TITLE_remove.clear();
-        CATEGORY_remove.clear();
-    }*/
 
-
-
-
+    /**
+     * metóda pre zobrazenie používateľov
+     * @param list - zoznam používateľov
+     */
     public void show_users(String list){
         //lists_scroll.clear();
         users_scroll.appendText(list);
     }
 
+    /**
+     * metóda pre zobrazenie víťazov
+     * @param list - zoznam víťazov
+     */
     public void show_winners(String list){
         //lists_scroll.clear();
         results_scroll.appendText(list);
     }
+
+    /**
+     * metóda pre zobrazenie zoznamu všetkých filmov
+     * @param list - zoznam všetkých filmov
+     */
     public void show_films(String list){
         //lists_scroll.clear();
         films_scroll.appendText(list);
     }
 
-
+    /**
+     * metóda pre zobrazenie pohľadu admina
+     */
     public void show() {
         stage.show();
     }
 
+    /**
+     * metóda pre zatvorenie pohľadu admina
+     */
     public void close() {
         stage.close();
     }

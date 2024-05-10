@@ -13,18 +13,42 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * Trieda GUI_login_user predstavuje pohľad pre prihlásenie ako používateľ
+ */
 public class GUI_login_user {
+    /**
+     * atribút stagu pre zobrazenie pohľadu
+     */
     private Stage stage = new Stage();
+    /**
+     * atribút panelu
+     */
     private BorderPane pane = new BorderPane();
+    /**
+     * atritút ID používateľa
+     */
     private Label id = new Label("ID:");
+    /**
+     * atritút textového poľa pre ID používateľa
+     */
     private TextField ID = new TextField();
+    /**
+     * atribút užívateľského mena používateľa
+     */
     private Label username = new Label("Username:");
+    /**
+     * atritút textového poľa pre užívateľské meno používateľa
+     */
     private TextField USERNAME = new TextField();
+    /**
+     * atribút tlačidla pre prihlásenie používateľa
+     */
     private Button login = new Button("Log-in");
 
-
-
-
+    /**
+     * Konštruktor triedy GUI_login_user, inicializuje pohľad pre prihlásenie používateľa
+     */
     public GUI_login_user(){
         stage.setTitle("Log-in user");
 
@@ -58,40 +82,58 @@ public class GUI_login_user {
         pane.setTop(all);
         pane.setCenter(login);
 
-        /*login.setOnAction(e ->{
-            if(Integer.parseInt(ID.getText()) > 10000){
-                GUI_Critic gui_critic = new GUI_Critic();
-                gui_critic.show();
-            }else{
-                GUI_User gui_user = new GUI_User();
-                gui_user.show();
-            }
-
-            this.close();
-        });*/
 
         Scene scene = new Scene(pane, 400,300);
         stage.setScene(scene);
     }
 
+    /**
+     * metóda (getter) pre získanie referencie na tlačidlo pre prihlásenie používateľa
+     * @return
+     */
     public Button get_user_log_in() {
         return login;
     }
+
+    /**
+     * metóda (getter), ktorá vráti ID používateľa
+     * @return IDa
+     */
     public String getID() {return ID.getText();}
+
+    /**
+     * metóda (getter), ktorá vráti používateľské meno používateľa
+     * @return používateľské meno
+     */
     public String getUSERNAME(){
         return USERNAME.getText();
     }
+
+    /**
+     * metóda pre pridanie poslúchača udalostí tlačidiel
+     * @param handler
+     */
     public void addButtonListener(EventHandler<ActionEvent> handler){
         login.setOnAction(handler);
     }
 
+    /**
+     * metóda pre zobrazenie pohľadu pre prihlásenie
+     */
     public void show() {
         stage.show();
     }
 
+    /**
+     * metóda pre zatvorenie pohľadu pre prihlásenie
+     */
     public void close() {
         stage.close();
     }
+
+    /**
+     * metóda pre vyčistenie textových polí v pohľade používateľa
+     */
     public void clear(){
         ID.clear();
         USERNAME.clear();

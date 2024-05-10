@@ -7,16 +7,29 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * Trieda reprezentuje hlavnú triedu aplikácie, ktorá používa model-view-controller (MVC) architektúru
+ */
 public class MVC extends Application {
+
+    /**
+     * metóda, ktorá spúšťa aplikáciu
+     * @param args
+     */
     public static void main(String[] args){launch(args);}
 
+    /**
+     * metóda pre inicializáciu a spustenie grafického rozhrania aplikácie
+     * zabezpečuje inicializáciu modelu controllera, všetkých okien a pripojenie udalostí k tlačidlám
+     * @param main_Stage - hlavné okno aplikácie
+     */
     public void start(Stage main_Stage){
         KineKritik model = new KineKritik();
         model.set_n_films(5,5,5);
         model.set_n_users(10,10,10);
         model.create_lists();
         model.create_users(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics(), new SpecialVoteSetup());
-        model.firs_random_voting(10,10,10);
+        model.first_random_voting(10,10,10);
 
 
         Gui_1 view_1 = new Gui_1();
@@ -38,7 +51,6 @@ public class MVC extends Application {
         view_user.addButtonListener(controller);
         view_critic.addButtonListener(controller);
         view_admin.addButtonListener(controller);
-
 
     }
 

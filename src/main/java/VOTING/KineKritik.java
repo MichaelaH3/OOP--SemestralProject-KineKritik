@@ -4,81 +4,164 @@ import CATEGORY.*;
 import CHARACTERS.*;
 
 import java.util.Random;
-import java.util.Arrays;
 
 public class KineKritik {
 
+    /**
+     * pole používateľov
+     */
     private AverageUser[] average_user;
+
+    /**
+     * pole komédií
+     */
     private Comedy[] comedies;
+
+    /**
+     * pole akčných filmov
+     */
     private Action[] actions;
+
+    /**
+     * pole animovaných filmov
+     */
     private AnimatedFilm[] animatedFilms;
+
+    /**
+     * atribút admina
+     */
     private Admin admin;
 
+    /**
+     * atribúty počtu používateľov a filmov každej kategórie
+     */
     private int n_average_users;
     private int n_film_lovers;
     private int n_film_critics;
     private int n_comedies;
     private int n_actions;
     private int n_animated;
+
+    /**
+     * observer pre víťaza
+     */
     private Voting_Results_Observer<Film> votingObserver;
+
+    /**
+     * konštruktor pre triedu KineKritik, ktorý inicializuje observera pre víťaza
+     */
     public KineKritik() {
         votingObserver = new Voting_Results_Observer<>();
     }
 
+    /**
+     * metóda (setter) nastaví počet používateľov
+     * @param n_average_users - bežní
+     * @param n_film_lovers - nadšenci
+     * @param n_film_critics - kritici
+     */
     public void set_n_users(int n_average_users, int n_film_lovers, int n_film_critics){
         this.n_average_users = n_average_users;
         this.n_film_lovers = n_film_lovers;
         this.n_film_critics = n_film_critics;
     }
 
+    /**
+     * metóda (setter) nastaví počet filmov jednotlivých kategórií
+     * @param n_comedies - komédie
+     * @param n_actions - akčné
+     * @param n_animated - animované
+     */
     public void set_n_films(int n_comedies, int n_actions, int n_animated){
         this.n_comedies = n_comedies;
         this.n_actions = n_actions;
         this.n_animated = n_animated;
     }
 
+    /**
+     * metóda (setter) nastaví pole komédií
+     * @param comedies - pole komédií
+     */
     public void setComedies(Comedy[] comedies) {
         this.comedies = comedies;
         n_comedies++;
     }
 
+    /**
+     * metóda (setter) nastaví pole akčných filmov
+     * @param actions - pole akčných filmov
+     */
     public void setActions(Action[] actions) {
         this.actions = actions;
         n_actions++;
     }
 
+    /**
+     * metóda (setter) nastaví pole animovaných filmov
+     * @param animatedFilms - pole animovaných filmov
+     */
     public void setAnimatedFilms(AnimatedFilm[] animatedFilms) {
         this.animatedFilms = animatedFilms;
         n_animated++;
     }
 
-
+    /**
+     * metóda (getter) vráti počet bežných používateľov
+     * @return počet bežných používateľov
+     */
     public int get_N_average_users(){
         return n_average_users;
     }
+
+    /**
+     * metóda (getter) vráti počet filmových nadšencov
+     * @return počet filmových nadšencov
+     */
     public int get_N_film_lovers(){
         return n_film_lovers;
     }
+
+    /**
+     * metóda (getter) vráti počet filmových kritikov
+     * @return počet filmových kritikov
+     */
     public int get_N_film_critics(){
         return n_film_critics;
     }
 
-
+    /**
+     * metóda (getter) vráti počet komédií
+     * @return počet komédií
+     */
     public int get_n_comedies(){
         return n_comedies;
     }
 
+    /**
+     * metóda (getter) vráti počet akčných filmov
+     * @return počet akčných filmov
+     */
     public int get_n_actions(){
         return n_actions;
     }
 
+    /**
+     * metóda (getter) vráti počet animovaných filmov
+     * @return počet animovaných filmov
+     */
     public int get_n_animated(){
         return n_animated;
     }
 
     Random random = new Random();
 
-
+    /**
+     * metóda vytvára prvotných používateľov po spustení systému a umožní nastavenie setupu
+     * @param n_average_users - počet bežných používateľov
+     * @param n_film_lovers - počet filmových nadšencov
+     * @param n_film_critics - počet filmových kritikov
+     * @param gameSetup - nastavenie systému
+     */
     public void create_users(int n_average_users, int n_film_lovers, int n_film_critics, First_game gameSetup) {
         int sum = n_average_users + n_film_lovers + n_film_critics;
         average_user = new AverageUser[sum];
@@ -86,6 +169,9 @@ public class KineKritik {
         gameSetup.setup(average_user, n_average_users, n_film_lovers, n_film_critics, sum);
     }
 
+    /**
+     * metóda vytvára prvotné zoznamy filmov všetkých kategórií, aj s pridaním konkrétnych filmov do zoznamov
+     */
     public void create_lists() {
         comedies = new Comedy[5];
         actions = new Action[5];
@@ -135,7 +221,13 @@ public class KineKritik {
         return vypis;
     }*/
 
-    public void firs_random_voting(int n_average_users, int n_film_lovers, int n_film_critics){
+    /**
+     * metóda zabezpečuje prvotné hlasovanie náhodne vytvorených používateľov za náhodne vybrané filmy vo všetkých kategóriách
+     * @param n_average_users - počet bežných používateľov
+     * @param n_film_lovers - počet filmových nadšencov
+     * @param n_film_critics - počet filmových kritikov
+     */
+    public void first_random_voting(int n_average_users, int n_film_lovers, int n_film_critics){
         for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
             int index_of_voting = random.nextInt(5);
             //average_user[i].vote(comedies[index_of_voting]);
@@ -175,6 +267,11 @@ public class KineKritik {
 
     }
 
+    /**
+     * metóda zabezpečí výpis zoznamu komédií po hlasovaní, teda už aj s priebežným počtom hlasov a stavom hodnotenia pre každý film
+     * @param n_comedies - počet komédií
+     * @return výpis zoznamu komédií podľa opisu
+     */
     public String print_after_voting_comedies(int n_comedies) {
         String output = "";
 
@@ -202,6 +299,11 @@ public class KineKritik {
         return output;
     }
 
+    /**
+     * metóda zabezpečí výpis zoznamu akčných filmov po hlasovaní, teda už aj s priebežným počtom hlasov a stavom hodnotenia pre každý film
+     * @param n_actions - počet akčných filmov
+     * @return výpis zoznamu akčných filmov podľa opisu
+     */
     public String print_after_voting_actions(int n_actions) {
         String output = "";
 
@@ -229,6 +331,11 @@ public class KineKritik {
         return output;
     }
 
+    /**
+     * metóda zabezpečí výpis zoznamu animovaných filmov po hlasovaní, teda už aj s priebežným počtom hlasov a stavom hodnotenia pre každý film
+     * @param n_animated - počet animovaných filmov
+     * @return výpis zoznamu akčných filmov podľa opisu
+     */
     public String print_after_voting_animated(int n_animated) {
         String output = "";
         /*for (int i = 0; i < (n_average_users + n_film_lovers + n_film_critics); i++) {
@@ -255,6 +362,14 @@ public class KineKritik {
         return output;
     }
 
+    /**
+     * metóda, zistí a vypíše výsledky hlasovania v každej kategórii, teda pre každú kategóriu vypíše film s najvyšším počtom hlasov
+     * metóda tiež volá observera, ktorý má informáciu o celkovom víťazovi
+     * @param n_comedies - počet komédií
+     * @param n_actions - počet akčných filmov
+     * @param n_animated - počet animovaných filmov
+     * @return výpis víťaza v každej kategórii + celkového víťaza pomocou observera
+     */
     public String results(int n_comedies, int n_actions, int n_animated) {
         String output = "";
 
@@ -311,6 +426,15 @@ public class KineKritik {
         }
         return output;
     }*/
+
+
+    /**
+     * metóda prechádza zoznamom používateľov a umožňuje ich výpis doplnený používateľským menom, typom používateľa a typom špeciálneho hlasu používateľa
+     * @param n_average_users - počet bežných používateľov
+     * @param n_film_lovers - počet filmových nadšencov
+     * @param n_film_critics - počet filmových kritikov
+     * @return výpis všetkých používateľov
+     */
     public String print_Voters(int n_average_users, int n_film_lovers, int n_film_critics) {
         String output = "";
         for (int i = 0; i < n_average_users + n_film_lovers + n_film_critics; i++) {
@@ -354,6 +478,11 @@ public class KineKritik {
         return output;
     }*/
 
+
+    /**
+     * metóda prechádza zoznamom komédií a umožňuje ich výpis doplnený informáciou o hviezde filmu, ak bol ňou film ocenený
+     * @return výpis komédií
+     */
     public String print_Comedies() {
         String output = "______________Comedies:_______________ \n";
         for (int i = 0; i < n_comedies; i++) {
@@ -366,6 +495,10 @@ public class KineKritik {
         return output;
     }
 
+    /**
+     * metóda prechádza zoznamom akčných filmov a umožňuje ich výpis doplnený informáciou o hviezde filmu, ak bol ňou film ocenený
+     * @return výpis akčných filmov
+     */
     public String print_Actions() {
         String output = "______________Actions:_______________\n";
         for (int i = 0; i < n_actions; i++) {
@@ -378,6 +511,10 @@ public class KineKritik {
         return output;
     }
 
+    /**
+     * metóda prechádza zoznamom animovaných filmov a umožňuje ich výpis doplnený informáciou o hviezde filmu, ak bol ňou film ocenený
+     * @return výpis animovaných filmov
+     */
     public String print_AnimatedFilms() {
         String output = "______________Animated:_______________\n";
         for (int i = 0; i < n_animated; i++) {
@@ -391,6 +528,11 @@ public class KineKritik {
     }
 
 
+    /**
+     * metóda umožňuje pridanie nového používateľa do zoznamu používateľov so zadaným ID a používateľským menom
+     * @param ID - ID prihláseného používateľa
+     * @param username - používateľské meno prihláseného používateľa
+     */
     public void addUser(int ID, String username) {
         AverageUser user = null;
         Random random = new Random();
@@ -430,8 +572,13 @@ public class KineKritik {
 
     }
 
+    /**
+     * metóda generuje náhodný objekt specialvote, ktorý je potom priradený novoprihlásenému používateľovi
+     * @param random - objekt na generovanie náhodných čísel
+     * @return - náhodne vygenerovaný objekt specialvote
+     */
     private SpecialVote getRandomSpecialVote(Random random) {
-        int choice = random.nextInt(3); // Generate a random number between 0 and 2
+        int choice = random.nextInt(3);
         switch (choice) {
             case 0:
                 return new GoldenSpecialVote();
@@ -444,6 +591,13 @@ public class KineKritik {
         }
     }
 
+
+    /**
+     * metóda umožňuje prihlásenému používateľovi hlasovať za film v každej kategórii a zároveň informuje observera aby  aktualizoval hlasy v jednotlivých kategóriách filmov
+     * @param comedy_number
+     * @param action_number
+     * @param animated_number
+     */
     public void vote_as_logged_in(int comedy_number, int action_number, int animated_number){
         average_user[average_user.length-1].vote_with_tickets(comedies[comedy_number-1]);
         average_user[average_user.length-1].vote_with_tickets(actions[action_number-1]);
@@ -454,6 +608,18 @@ public class KineKritik {
         votingObserver.update_Votes(animatedFilms[animated_number - 1]);
 
     }
+
+
+    /**
+     * metóda umožňuje prihlásenému používateľovi typu filmový kritik hlasovať za film v každej kategórii a zároveň dané filmy aj hodnotiť
+     * metóda tiež informuje observera aby aktualizoval hlasy v jednotlivých kategóriách filmov
+     * @param comedy_number
+     * @param comedy_rate
+     * @param action_number
+     * @param action_rate
+     * @param animated_number
+     * @param animated_rate
+     */
     public void vote_rate_as_logged_in(int comedy_number, int comedy_rate, int action_number, int action_rate, int animated_number, int animated_rate){
         ((FilmCritic) average_user[average_user.length-1]).set_individual_rate(comedy_rate);
         average_user[average_user.length-1].vote_with_tickets(comedies[comedy_number-1]);
@@ -473,11 +639,24 @@ public class KineKritik {
 
     }
 
+
+    /**
+     * metóda, ktorá umožňuje prostredníctvom admina pridať nový film do zoznamu podľa názvu a kategórie
+     * @param title - názov filmu na pridanie
+     * @param category - kategória filmu na pridanie
+     */
     public void add(String title, String category){
         admin.add_new_Film(title, category, comedies,actions,animatedFilms);
     }
 
-    public void add_S(String filmTitle, String category) {
+
+    /**
+     * metóda ktorá umožňuje prostredníctvom admina pridať hviezdu filmu podľa názvu a kategórie
+     * je možné pridať rôzny typ hviezdy pričom sa akoby hodnota hviezdy zvyšuje
+     * @param film_title - názov filmu, ktorému bude pridaná hviezda
+     * @param category - kategória filmu, ktorému bude pridaná hviezda
+     */
+    public void add_S(String film_title, String category) {
         Film[] films = null;
         String additional_title = null;
         if (category.equalsIgnoreCase("comedy")) {
@@ -492,7 +671,7 @@ public class KineKritik {
         }
 
         if (films != null) {
-            String title = filmTitle + additional_title;
+            String title = film_title + additional_title;
             for (Film film : films) {
                 if (film != null && film.get_title().equalsIgnoreCase(title)) {
                     if(!film.has_Star()){
@@ -517,7 +696,11 @@ public class KineKritik {
     }
 
 
-
+    /**
+     * metóda na spracovanie chyby na základe zadaného reťazca
+     * @param i reťazec, na základe ktorého sa vyhodnocuje chyba
+     * @return hodnota, ktorá indikuje typ chyby
+     */
 
     public int Error(String i){
         int ret = 0;

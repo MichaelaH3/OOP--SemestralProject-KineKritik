@@ -7,10 +7,25 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.stage.Stage;
 
-
+/**
+ * Trieda controller riadi interakciu medzi modelom a view aplikácie
+ */
 public class Controller implements EventHandler<ActionEvent> {
+
+    /**
+     * atribút modelu aplikácie
+     */
     private KineKritik model;
+
+    /**
+     * atribút admina aplikácie
+     */
     private Admin admin;
+
+
+    /**
+     * atribúty všetkých view aplikácie
+     */
 
     private Gui_1 view_1;
     private GUI_login view_login;
@@ -20,6 +35,18 @@ public class Controller implements EventHandler<ActionEvent> {
     private GUI_Critic view_critic;
     private GUI_Admin view_admin;
 
+
+    /**
+     * konštruktor triedy controller s referenciami na objekt modelu a objekty view
+     * @param model
+     * @param view_1
+     * @param view_login
+     * @param view_login_admin
+     * @param view_login_user
+     * @param view_user
+     * @param view_critic
+     * @param view_admin
+     */
     public Controller(KineKritik model, Gui_1 view_1, GUI_login view_login, GUI_login_admin view_login_admin, GUI_login_user view_login_user, GUI_User view_user,GUI_Critic view_critic, GUI_Admin view_admin){
         this.model = model;
         this.view_1 = view_1;
@@ -31,7 +58,10 @@ public class Controller implements EventHandler<ActionEvent> {
         this.view_admin = view_admin;
     }
 
-
+    /**
+     * metóda pre spracovanie udalostí používateľských interakcií
+     * @param event - udalosť
+     */
     public void handle(ActionEvent event){
         if(event.getSource() == view_1.getLoginButton()){
             view_login.show();

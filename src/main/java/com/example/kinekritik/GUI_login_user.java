@@ -52,7 +52,6 @@ public class GUI_login_user {
     public GUI_login_user(){
         stage.setTitle("Log-in user");
 
-        //BorderPane pane = new BorderPane();
         pane.setMinSize(300, 200);
         pane.setPadding(new Insets(50));
         pane.setStyle("-fx-background-color:#cdc9c9 ;");

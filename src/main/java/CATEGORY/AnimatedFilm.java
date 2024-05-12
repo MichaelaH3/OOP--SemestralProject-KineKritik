@@ -3,7 +3,7 @@ package CATEGORY;
 import java.io.Serializable;
 
 /**
- * Trieda AnimatedFilm predstavuje animovaný film, je odvodená od triedy Film a implementuje rozhranie Votes
+ * Trieda AnimatedFilm predstavuje animovaný film, je odvodená od triedy Film a implementuje rozhranie Votes a Serializable kvôli serializácii
  */
 public class AnimatedFilm extends Film implements Votes, Serializable {
 

@@ -21,7 +21,7 @@ public class Error extends Exception{
             this.message = "No input";
         }
         else{
-            this.message = "Invalid password";
+            this.message = "Invalid password\nPassword = Kinekritik";
         }
     }
 

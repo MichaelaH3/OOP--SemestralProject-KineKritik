@@ -3,7 +3,7 @@ package CHARACTERS;
 import CATEGORY.Film;
 
 /**
- * Trieda BronzeSpecialVote implementuje špeciálny hlas BronzeVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
+ * Trieda BronzeSpecialVote je odvodená od triedy špeciálny hlas SpecialVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
  */
 public class BronzeSpecialVote extends SpecialVote{
 

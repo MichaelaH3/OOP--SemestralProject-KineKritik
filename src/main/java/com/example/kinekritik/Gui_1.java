@@ -47,16 +47,16 @@ public class Gui_1 {
         pane.setStyle("-fx-background-color: #cdc9c9;");
 
 
-        VBox titleBox = new VBox(10); // 10px odstup medzi tlačidlami
-        titleBox.setAlignment(Pos.CENTER); // zarovnanie tlačidiel na stred
+        VBox titleBox = new VBox(20);
+        titleBox.setAlignment(Pos.CENTER);
         titleBox.getChildren().addAll(title, about);
         pane.setTop(titleBox);
-        title.setStyle("-fx-font: normal bold 70px 'Garamond'; -fx-text-fill: #424141; ");
+        title.setStyle("-fx-font: normal bold 80px 'Garamond'; -fx-text-fill: #424141; ");
         about.setStyle("-fx-font: normal 30px 'Garamond'; -fx-text-fill: #424141; ");
 
 
-        VBox loginBox = new VBox(10); // 10px odstup medzi tlačidlami
-        loginBox.setAlignment(Pos.CENTER); // zarovnanie tlačidiel na stred
+        VBox loginBox = new VBox(10);
+        loginBox.setAlignment(Pos.CENTER);
         loginBox.getChildren().addAll(login);
         pane.setCenter(loginBox);
         login.setStyle("-fx-font: normal bold 20px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;-fx-padding: 7px 17px ");

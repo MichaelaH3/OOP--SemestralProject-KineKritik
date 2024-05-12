@@ -3,7 +3,7 @@ package CATEGORY;
 import java.io.Serializable;
 
 /**
- * Trieda Comedy predstavuje komédiu, je odvodená od triedy Film a implementuje rozhranie Votes
+ * Trieda Comedy predstavuje komédiu, je odvodená od triedy Film a implementuje rozhranie Votes a Serializable kvôli serializácii
  */
 public class Comedy extends Film implements Votes, Serializable {
     /**

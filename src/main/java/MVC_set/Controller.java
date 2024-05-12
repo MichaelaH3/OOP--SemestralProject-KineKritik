@@ -53,7 +53,6 @@ public class Controller implements EventHandler<ActionEvent> {
      */
     private GUI_Admin view_admin;
 
-    private GUI_graphs view_graphs;
 
 
 
@@ -68,7 +67,7 @@ public class Controller implements EventHandler<ActionEvent> {
      * @param view_critic - pohľad pre kritika
      * @param view_admin - pohľad pre admina
      */
-    public Controller(KineKritik model, Gui_1 view_1, GUI_login view_login, GUI_login_admin view_login_admin, GUI_login_user view_login_user, GUI_User view_user,GUI_Critic view_critic, GUI_Admin view_admin, GUI_graphs view_graphs){
+    public Controller(KineKritik model, Gui_1 view_1, GUI_login view_login, GUI_login_admin view_login_admin, GUI_login_user view_login_user, GUI_User view_user,GUI_Critic view_critic, GUI_Admin view_admin){
         this.model = model;
         this.view_1 = view_1;
         this.view_login = view_login;
@@ -77,7 +76,6 @@ public class Controller implements EventHandler<ActionEvent> {
         this.view_user = view_user;
         this.view_critic = view_critic;
         this.view_admin = view_admin;
-        this.view_graphs = view_graphs;
     }
 
     /**
@@ -108,7 +106,6 @@ public class Controller implements EventHandler<ActionEvent> {
             } else {
                 view_user.show();
             }
-            //view_user.show();
             model.addUser(userID,userUsername);
             view_login_user.close();
         }
@@ -132,14 +129,11 @@ public class Controller implements EventHandler<ActionEvent> {
 
         else if(event.getSource() == view_user.get_user_lists()){
             view_user.clear_films();
-           // view_user.show_films(model.print_Comedies(model.get_n_comedies()) + model.print_Actions(model.get_n_actions()) + model.print_AnimatedFilms(model.get_n_animated()));
-            //view_user.show_films(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
             view_user.show_films(model.print_Comedies() + model.print_Actions() + model.print_AnimatedFilms());
         }
         else if(event.getSource() == view_user.get_user_results()){
             view_user.clear_votes();
             view_user.show_results(model.print_after_voting_comedies(model.get_n_comedies()) + model.print_after_voting_actions(model.get_n_actions()) + model.print_after_voting_animated(model.get_n_animated()));
-            //view_user.show_results(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
         }
         else if(event.getSource() == view_user.get_user_send()){
             model.vote_as_logged_in(Integer.parseInt(view_user.get_comedy_vote()),Integer.parseInt(view_user.get_action_vote()),Integer.parseInt(view_user.get_animated_vote()));
@@ -152,8 +146,6 @@ public class Controller implements EventHandler<ActionEvent> {
 
         else if(event.getSource() == view_critic.get_user_lists()){
             view_critic.clear_films();
-            //view_critic.show_films(model.print_Comedies(model.get_n_comedies()) + model.print_Actions(model.get_n_actions()) + model.print_AnimatedFilms(model.get_n_animated()));
-            //view_critic.show_films(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
             view_critic.show_films(model.print_Comedies() + model.print_Actions() + model.print_AnimatedFilms());
 
         }
@@ -161,7 +153,6 @@ public class Controller implements EventHandler<ActionEvent> {
         else if(event.getSource() == view_critic.get_user_results()){
             view_critic.clear_votes();
             view_critic.show_results(model.print_after_voting_comedies(model.get_n_comedies()) + model.print_after_voting_actions(model.get_n_actions()) + model.print_after_voting_animated(model.get_n_animated()));
-            //view_critic.show_results(model.print_Voters(model.get_N_average_users(), model.get_N_film_lovers(), model.get_N_film_critics()));
         }
         else if(event.getSource() == view_admin.get_user_voters()){
             view_admin.clear_users();
@@ -189,9 +180,7 @@ public class Controller implements EventHandler<ActionEvent> {
         else if(event.getSource() == view_admin.get_save()){
             model.saving();
         }
-        else if(event.getSource() == view_admin.get_graph()){
-            view_graphs.show();
-        }
+
 
 
 
@@ -207,7 +196,7 @@ public class Controller implements EventHandler<ActionEvent> {
         else if(event.getSource() == view_critic.get_user_log_out()){
             Stage view_1_stage = (Stage)view_1.getpane().getScene().getWindow();
             view_1_stage.show();
-            view_user.get_user_send().setVisible(true);
+            view_critic.get_user_send().setVisible(true);
             view_critic.clear();
             view_login_user.clear();
             view_critic.close();
@@ -216,7 +205,6 @@ public class Controller implements EventHandler<ActionEvent> {
         else if(event.getSource() == view_admin.get_user_log_out()){
             Stage view_1_stage = (Stage)view_1.getpane().getScene().getWindow();
             view_1_stage.show();
-            //view_user.get_user_send().setVisible(true);
             view_admin.clear();
             view_login_admin.clear();
             view_admin.close();

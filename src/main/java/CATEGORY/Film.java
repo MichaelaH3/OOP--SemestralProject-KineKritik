@@ -41,20 +41,20 @@ public abstract class Film implements Votes, Serializable {
     private int acting_quality;
 
     /**
-     * primerné hodnotenie grafiky
+     * priemerné hodnotenie grafiky
      */
     private double graphics_rating = 0;
     /**
-     * primerné hodnotenie zvuku
+     * priemerné hodnotenie zvuku
      */
     private double sound_rating = 0;
     /**
-     * primerné hodnotenie hereckého výkonu
+     * priemerné hodnotenie hereckého výkonu
      */
     private double acting_rating = 0;
 
     /**
-     * Konštruktor vytvára nový objekt Film s náhodne vygenerovanými hodnotami kvality.
+     * konštruktor vytvára nový objekt Film s náhodne vygenerovanými hodnotami kvality
      */
     public Film(){
         Random random = new Random();
@@ -97,12 +97,26 @@ public abstract class Film implements Votes, Serializable {
         this.votes += votesToAdd;
     }
 
+    /**
+     * metóda aktualizuje hodnotenie grafiky filmu
+     * @param new_rating nové hodnotenie grafiky filmu
+     */
     public void update_graphics_rating(double new_rating){
         this.graphics_rating = (graphics_rating + new_rating) /2;
     }
+
+    /**
+     * metóda aktualizuje hodnotenie zvuku filmu
+     * @param new_rating nové hodnotenie zvuku filmu
+     */
     public void update_sound_rating(double new_rating){
         this.sound_rating = (sound_rating + new_rating) /2;
     }
+
+    /**
+     * metóda aktualizuje hodnotenie hereckého výkonu filmu
+     * @param new_rating nové hodnotenie hereckého výkonu filmu
+     */
     public void update_acting_rating(double new_rating){
         this.acting_rating = (acting_rating + new_rating) /2;
     }

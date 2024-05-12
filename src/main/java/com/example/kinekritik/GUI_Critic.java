@@ -168,14 +168,13 @@ public class GUI_Critic {
         show_results.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
         show_lists.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
-        //private ScrollPane result_scroll = new ScrollPane();
+
         lists_scroll.setPrefHeight(500);
-        lists_scroll.setPrefWidth(200);
+        lists_scroll.setPrefWidth(320);
 
 
-        //private ScrollPane result_scroll = new ScrollPane();
         results_scroll.setPrefHeight(500);
-        results_scroll.setPrefWidth(200);
+        results_scroll.setPrefWidth(320);
 
 
 
@@ -210,7 +209,7 @@ public class GUI_Critic {
         right_part.getChildren().addAll(results,results_scroll,show_results);
         pane.setRight(right_part);
 
-        HBox all = new HBox(20);
+        HBox all = new HBox(50);
         all.setAlignment(Pos.CENTER);
         all.getChildren().addAll(left_part, middle_part, right_part);
 
@@ -221,7 +220,7 @@ public class GUI_Critic {
         pane.setCenter(all);
         pane.setTop(main_title);
 
-        Scene scene = new Scene(pane, 800,500);
+        Scene scene = new Scene(pane, 1100,600);
         stage.setScene(scene);
     }
 

@@ -20,14 +20,14 @@ public class Star implements Serializable {
     }
 
     /**
-     * getter pre typ hviezdy
+     * metóda (getter) pre typ hviezdy
      * @return type - typ hviezdy
      */
     public String get_type(){return type;}
 
 
     /**
-     * nastavuje nový typ hviezdy
+     * metóda (setter) nastavuje nový typ hviezdy
      * @param type - typ hviezdy
      */
     public void set_type(String type){

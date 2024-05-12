@@ -3,7 +3,7 @@ package CHARACTERS;
 import CATEGORY.Film;
 
 /**
- * Trieda GoldenSpecialVote implementuje špeciálny hlas GoldenVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
+ * Trieda GoldenSpecialVote je odvodená od triedy špeciálny hlas SpecialVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
  */
 public class GoldenSpecialVote extends SpecialVote{
     /**

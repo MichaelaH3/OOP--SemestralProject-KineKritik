@@ -132,10 +132,6 @@ public class GUI_Admin {
      */
     private Button save = new Button("Save");
 
-    private Button show_graph = new Button("Show graph");
-
-
-
 
 
 
@@ -150,7 +146,7 @@ public class GUI_Admin {
         pane.setPadding(new Insets(20));
         pane.setStyle("-fx-background-color:#cdc9c9 ;");
 
-        results.setStyle("-fx-font: normal bold 20px 'Garamond'; -fx-text-fill: #424141; ");
+        results.setStyle("-fx-font: normal bold 25px 'Garamond'; -fx-text-fill: #424141; ");
         show_results.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
         users.setStyle("-fx-font: normal bold 20px 'Garamond'; -fx-text-fill: #424141; ");
@@ -173,16 +169,15 @@ public class GUI_Admin {
         load.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
         save.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
         logout.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
-        show_graph.setStyle("-fx-font: normal bold 15px 'Garamond'; -fx-text-fill: white; -fx-background-color: #424141; -fx-background-radius: 8;");
 
         users_scroll.setPrefHeight(500);
         users_scroll.setPrefWidth(400);
 
-        results_scroll.setPrefHeight(400);
+        results_scroll.setPrefHeight(300);
         results_scroll.setPrefWidth(400);
 
         films_scroll.setPrefHeight(400);
-        films_scroll.setPrefWidth(250);
+        films_scroll.setPrefWidth(300);
 
 
 
@@ -212,17 +207,17 @@ public class GUI_Admin {
 
         VBox middle_part = new VBox(10);
         middle_part.setAlignment(Pos.CENTER);
-        middle_part.getChildren().addAll(results, results_scroll, show_results, users,users_scroll, show_users);
+        middle_part.getChildren().addAll(results, results_scroll, show_results,new Region(), users,users_scroll, show_users);
         pane.setCenter(middle_part);
 
         VBox left_part = new VBox(20);
         left_part.setAlignment(Pos.CENTER);
-        left_part.getChildren().addAll(add,add_box, add_film, films, films_scroll, show_films);//, remove,remove_box,remove_film);
+        left_part.getChildren().addAll(add,add_box, add_film, films, films_scroll, show_films);
         pane.setLeft(left_part);
 
         VBox right_part = new VBox(20);
         right_part.setAlignment(Pos.TOP_CENTER);
-        right_part.getChildren().addAll(add_star_to_winner,star_box, add_star,new Region(),new Region(), load, save, new Region(), new Region(), show_graph);
+        right_part.getChildren().addAll(add_star_to_winner,star_box, add_star,new Region(),new Region(),new Region(),new Region(), load, save);
         pane.setRight(right_part);
 
         HBox all = new HBox(50);
@@ -234,7 +229,7 @@ public class GUI_Admin {
 
         pane.setCenter(all);
 
-        Scene scene = new Scene(pane, 850,500);
+        Scene scene = new Scene(pane, 1100,600);
         stage.setScene(scene);
     }
 
@@ -295,8 +290,6 @@ public class GUI_Admin {
      */
     public Button get_save(){return save;}
 
-    public Button get_graph(){return show_graph;}
-
 
 
     /**
@@ -337,7 +330,6 @@ public class GUI_Admin {
         show_films.setOnAction(handler);
         load.setOnAction(handler);
         save.setOnAction(handler);
-        show_graph.setOnAction(handler);
     }
 
     /**

@@ -723,7 +723,6 @@ public class KineKritik implements Serializable {
                             admin.add_Star_To_Film(new Star("Golden"), film);
                         }
                     }
-                    //admin.add_Star_To_Film(new Star(), film);
                     return;
                 }
             }

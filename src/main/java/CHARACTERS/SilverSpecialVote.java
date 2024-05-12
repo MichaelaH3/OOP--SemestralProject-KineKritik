@@ -3,7 +3,7 @@ package CHARACTERS;
 import CATEGORY.Film;
 
 /**
- * Trieda SilverSpecialVote implementuje špeciálny hlas SilverVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
+ * Trieda SilverSpecialVote je odvodená od triedy špeciálny hlas SpecialVote a umožňuje používateľom hlasovať za filmy s rôznymi hodnoteniami
  */
 public class SilverSpecialVote extends SpecialVote {
 

@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"m":"com.example.kinekritik","l":"CATEGORY"},{"m":"com.example.kinekritik","l":"com.example.kinekritik"},{"m":"com.example.kinekritik","l":"CHARACTERS"},{"m":"com.example.kinekritik","l":"MVC_set"},{"m":"com.example.kinekritik","l":"OTHER"},{"m":"com.example.kinekritik","l":"VOTING"}];updateSearchResults();
